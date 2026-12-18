@@ -1,0 +1,967 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="内視鏡管理">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#f2f2f7" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<!-- ホーム画面アイコン：コード内に埋め込み（GitHub公開時は icons/ の画像とマニフェストも使用） -->
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+<link rel="icon" type="image/png" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAEzUlEQVR42tVWW2xURRj+/5mze657KdDlVgoCqYVSogGECBjEWA2lJiiIIQIJRhMTBYJGjRde9IEHYyJEYuKDMUYxEnxQEIwCASNQIASQcrMUWmK7LbbbvZ29nJn5fVio3d64GuNkHmbOmZlvZr7/++fDyWs64N8sDP7logHRfwmACAwREQCAAIiAiG5rS9oQgzkDT4CbU0JeH+XjaBmocZDq7k5Q2HJXQkXCfF6Vv3KcL2Bhd0qdbRYnGvOxJIVtJAK6NYB+vCMISZ6Alxc7Ly6yx5Xy3n8b/xRbf0ht2+/aBkO8OYM4aVVrUR9AERDBllfCtbNNADh4Mn3o93RXQkVK+CMPOA9NNQHg633uG591G368BQ6K94AM0676ZG1J7Wyzpd3b8HHbvmOul+OIRISG2Vk7z/nw1dErFlqpjHrn83iJw6SiW70izqA7JevmmM/Mt6KdYvm7LWeasqXDIbT4Oz78mmgri/+4ePv+7miX+PaD8pdqnd1HM0fO5R0TlRpKaNRTiYgzWPOkAwCbvrx2+oIX0cPSQz7pPB/fyO+7ILK+UVbowPHMlu2dALC6xhZCYa8V+lfW00aAXJ7GjeCzKv1dCbHrV3f42DSfdtyY0kCepjIWEBrVp7WpJ4aNzO3Ym8x5an61URringcIg0L8wwEi5AWNGsb8Gp5ryXb9pY1adDpQt0OlbZIcJGeBRMnSbcx04ZuV0frZze25ijJzRAgvtUqT4WDhVJSLiIAzAIC8R6QANQ+4BFSAN2YzBZpETSiFeY8KtA2t7F5CU6Ax6oxLApg4RrcDMtM4GQ48CoRG1Rn05yhjZc5WIaNMc3k4LMsjfjdHsaTSChh0MwAFoGvQHBUXr3oVZf5Z0/m+o2XhpkplxvX7zzM7JWNG9/dP+9HX5aafe8IftLVDDdlop3BMVINHKusVQ8AZJFy1bW8SEd5eHbFsmdXiuuVhzkKlYdYynFwS4iNHwFsrS4WkL/YkC0sPEUY4YfmVIhkDIMDOTaOrJvh3H06t+6i19Zq0whlu5IWrZxLGxDLfp2+OebjaiqdUzeutV6IiaKOQg2fMcNX6Phk0m1cHT2VrZlozK40lC4K2iZDXHQxUjLVX1YY2bxhdUa5LBaaO86cbe+rdWFIa/sItDZA5cMKzl4s+EHAOqQyNLdXef2HYojl2/zm/HHcXPGgyhgzh4tX8so3Rjm7pGCjkABA4flnTQC8BZvPKkzB3mlEzy5o2UQ9aLJZUpy7lfj6WPnAy83xNcOuGiJDk0/Di1fzSjW0dMemYrOfl6AWwtGlg9hkAQNJVngRdA85RSMp7oPsgaLOOmFzxeHDraxEhbmC819YRk7aJUvbhYOraAQGIgAgMP9o682nAGeg+tA3m00AqCFis/my2pd2rm+sISZES7bEZ1q5DqVhS6b4iSfDwlHVD6JDo+vPQp60UBEysb8i2tIu6eY4QFCnRFs6w9hxJJ13FGfaA8NCUtXdmF5SCgMWONGRa2r2n5gYK51AEO39LORbrkZ4GcOe2xRNUGuZf/ZRAgM3rR3qCDp9xdR+Sop5lsXzJH3fpfDiDeFpVT9IZQsPlvKkXZdZ7YLykhJDFzl/JEYFl9M1L2j3xdUJRwQD090v3zDoquh3j9X9y138D21B8MMH4p50AAAAASUVORK5CYII=">
+<link rel="manifest" href="manifest.webmanifest">
+<title>内視鏡・滅菌物管理（スマホ版）</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+<style>
+:root{
+  --bg:#f2f2f7; --card:#fff; --card2:#f2f2f7; --text:#000; --sub:#6e6e73; --sep:rgba(60,60,67,.16);
+  --blue:#007aff; --green:#34c759; --red:#ff3b30; --orange:#ff9500; --teal:#30b0c7; --indigo:#5856d6; --pink:#ff2d55; --gray:#8e8e93;
+  --tab-h:58px; --st:env(safe-area-inset-top); --sb:env(safe-area-inset-bottom);
+  --sheet:#fff; --press:rgba(0,0,0,.06); --chip:#e9e9ee;
+}
+@media (prefers-color-scheme: dark){ :root{
+  --bg:#000; --card:#1c1c1e; --card2:#2c2c2e; --text:#fff; --sub:#98989f; --sep:rgba(84,84,88,.45);
+  --blue:#0a84ff; --green:#30d158; --red:#ff453a; --orange:#ff9f0a; --teal:#40c8e0; --indigo:#5e5ce6; --pink:#ff375f;
+  --sheet:#1c1c1e; --press:rgba(255,255,255,.08); --chip:#2c2c2e; } }
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;font-size:17px;line-height:1.35;-webkit-text-size-adjust:100%}
+body{padding-bottom:calc(var(--tab-h) + var(--sb) + 8px);overscroll-behavior-y:none}
+button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+input,select,textarea{font:inherit;font-size:17px;color:var(--text)}
+.hidden{display:none!important}
+/* ヘッダー（大きなタイトル） */
+.topbar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);padding:calc(var(--st) + 6px) 16px 8px}
+.topbar .row{display:flex;align-items:center;gap:8px;min-height:36px}
+.topbar h1{font-size:30px;font-weight:700;margin:0;letter-spacing:.2px;flex:1}
+.topbar .sub{color:var(--sub);font-size:13px}
+.iconbtn{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;color:var(--blue);font-size:17px;border-radius:22px}
+.iconbtn.fill{background:var(--blue);color:#fff;width:36px;min-width:36px;height:36px;min-height:36px;font-size:22px;line-height:1}
+/* セクションとカード */
+.sec{margin:14px 16px 0}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;margin:18px 20px 6px;font-size:13px;color:var(--sub);text-transform:none}
+.sec-h b{font-size:20px;color:var(--text);font-weight:700}
+.sec-h .act{color:var(--blue);font-size:15px}
+.group{background:var(--card);border-radius:12px;overflow:hidden;margin:0 16px}
+.cell{display:flex;align-items:center;gap:12px;padding:11px 16px;min-height:52px;position:relative;width:100%;text-align:left}
+.cell+.cell::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.cell.tap:active{background:var(--press)}
+.cell .main{flex:1;min-width:0}
+.cell .t{font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cell .s{font-size:13px;color:var(--sub);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px}
+.chev{color:var(--gray);opacity:.6;font-size:20px}
+.empty{color:var(--sub);font-size:15px;padding:16px;text-align:center}
+.badge{display:inline-block;padding:2px 8px;border-radius:7px;font-size:12px;font-weight:600;white-space:nowrap;vertical-align:middle}
+/* ステータスの色 */
+.st-使用可{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.st-未滅菌{background:color-mix(in srgb,var(--gray) 20%,transparent);color:var(--sub)}
+.st-使用中{background:color-mix(in srgb,var(--blue) 16%,transparent);color:var(--blue)}
+.st-滅菌中{background:color-mix(in srgb,#00a884 18%,transparent);color:#00a884}
+.st-再滅菌中{background:color-mix(in srgb,var(--teal) 20%,transparent);color:var(--teal)}
+.st-故障中{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.st-修理中{background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)}
+.st-貸出中{background:color-mix(in srgb,var(--indigo) 16%,transparent);color:var(--indigo)}
+.st-返却済{background:color-mix(in srgb,var(--gray) 18%,transparent);color:var(--sub)}
+.st-廃棄{background:color-mix(in srgb,var(--gray) 26%,transparent);color:var(--sub);text-decoration:line-through}
+.st-運用対象外{background:transparent;color:var(--sub);border:1px dashed var(--gray)}
+.st-連絡済み{background:color-mix(in srgb,var(--orange) 16%,transparent);color:var(--orange)}
+.st-保留{background:color-mix(in srgb,var(--gray) 20%,transparent);color:var(--sub)}
+.st-修理交換{background:color-mix(in srgb,var(--indigo) 16%,transparent);color:var(--indigo)}
+.st-修理不可{background:color-mix(in srgb,var(--pink) 16%,transparent);color:var(--pink)}
+.st-完了{background:color-mix(in srgb,var(--green) 18%,transparent);color:var(--green)}
+.fault{background:color-mix(in srgb,var(--red) 16%,transparent);color:var(--red)}
+.ster-期限切れ{color:var(--red);font-weight:600}
+/* ダッシュボードの件数タイル */
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:12px 16px 0}
+.tile{background:var(--card);border-radius:12px;padding:10px 4px 8px;text-align:center;min-height:68px}
+.tile:active{background:var(--press)}
+.tile .n{font-size:26px;font-weight:700;line-height:1.1}
+.tile .l{font-size:11px;color:var(--sub);margin-top:2px;white-space:nowrap}
+.notice{margin:12px 16px 0;border-radius:12px;padding:12px 14px;font-size:14px;display:flex;gap:10px;align-items:flex-start}
+.notice.warn{background:color-mix(in srgb,var(--orange) 16%,var(--card));}
+.notice.info{background:color-mix(in srgb,var(--blue) 12%,var(--card));}
+.notice button{color:var(--blue);font-weight:600;white-space:nowrap}
+/* ボタン */
+.btn{display:flex;align-items:center;justify-content:center;gap:6px;min-height:50px;border-radius:12px;background:var(--blue);color:#fff;font-weight:600;font-size:17px;width:100%;padding:0 14px}
+.btn:active{opacity:.75}
+.btn.gray{background:var(--card2);color:var(--blue)}
+.btn.red{background:var(--red)}
+.btn.green{background:var(--green)}
+.btn:disabled{opacity:.4}
+.smallbtn{color:var(--blue);font-size:15px;font-weight:600;min-height:36px;padding:0 10px;border-radius:9px;background:color-mix(in srgb,var(--blue) 12%,transparent)}
+.actions{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 16px 0}
+.act{background:var(--card);border-radius:14px;min-height:82px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:13px;font-weight:600;padding:6px}
+.act .ic{font-size:26px;line-height:1}
+.act:active{background:var(--press)}
+.act.primary{background:var(--blue);color:#fff}
+.act.danger{color:var(--red)}
+.act:disabled{opacity:.35}
+/* 検索とチップ */
+.search{display:flex;align-items:center;gap:6px;background:color-mix(in srgb,var(--gray) 16%,transparent);border-radius:10px;padding:0 10px;height:38px;margin-top:6px}
+.search input{flex:1;border:0;background:transparent;outline:0;height:36px;min-width:0}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:10px 16px 2px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border-radius:17px;padding:0 14px;height:34px;font-size:15px;background:var(--chip);color:var(--text);display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.chip.on{background:var(--blue);color:#fff}
+.chipwrap{display:flex;flex-wrap:wrap;gap:8px}
+.seg{display:flex;background:color-mix(in srgb,var(--gray) 18%,transparent);border-radius:9px;padding:2px;gap:2px;margin:10px 16px 0}
+.seg button{flex:1;min-height:32px;border-radius:7px;font-size:14px;font-weight:600}
+.seg button.on{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+/* タブバー */
+.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;align-items:flex-start;justify-content:space-around;height:calc(var(--tab-h) + var(--sb));padding-bottom:var(--sb);background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:saturate(180%) blur(20px);-webkit-backdrop-filter:saturate(180%) blur(20px);border-top:.5px solid var(--sep)}
+.tab{flex:1;display:flex;flex-direction:column;align-items:center;gap:1px;padding-top:7px;color:var(--gray);font-size:10px;font-weight:600;min-height:var(--tab-h)}
+.tab .ic{font-size:23px;line-height:1.1;filter:grayscale(1);opacity:.75}
+.tab.on{color:var(--blue)}
+.tab.on .ic{filter:none;opacity:1}
+.tab.scan .bubble{width:52px;height:52px;border-radius:26px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:25px;margin-top:-22px;margin-bottom:1px;box-shadow:0 4px 14px color-mix(in srgb,var(--blue) 45%,transparent);border:4px solid var(--bg)}
+.tab.scan{color:var(--blue)}
+/* 画面（ビュー）と詳細ページ */
+.view{display:none}
+.view.on{display:block}
+.page{position:fixed;inset:0;z-index:25;background:var(--bg);overflow-y:auto;-webkit-overflow-scrolling:touch;transform:translateX(100%);transition:transform .28s cubic-bezier(.2,.8,.2,1);padding-bottom:calc(var(--tab-h) + var(--sb) + 24px)}
+.page.on{transform:none}
+.pagebar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:4px;padding:calc(var(--st) + 2px) 8px 4px;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px)}
+.pagebar .back{color:var(--blue);font-size:17px;min-height:44px;padding:0 8px;display:flex;align-items:center;gap:2px}
+.pagebar .ttl{flex:1;text-align:center;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding-right:64px}
+.hero{margin:6px 16px 0}
+.hero h2{font-size:26px;margin:0 0 6px;line-height:1.2;word-break:break-word}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:0}
+.kv div{padding:10px 16px;font-size:15px;border-top:.5px solid var(--sep)}
+.kv div:nth-child(-n+2){border-top:0}
+.kv .k{color:var(--sub);white-space:nowrap}
+.kv .v{text-align:right;word-break:break-word}
+/* ボトムシート */
+.sheet-bg{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .2s}
+.sheet-bg.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:var(--bg);border-radius:14px 14px 0 0;max-height:92vh;max-height:92dvh;display:flex;flex-direction:column;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1);box-shadow:0 -6px 30px rgba(0,0,0,.18)}
+.sheet.on{transform:none}
+.sheet-head{display:flex;align-items:center;padding:8px 8px 6px;gap:6px;flex:none;position:relative}
+.sheet-head::before{content:"";position:absolute;top:6px;left:50%;width:36px;height:5px;margin-left:-18px;border-radius:3px;background:var(--gray);opacity:.45}
+.sheet-head .ttl{flex:1;text-align:center;font-weight:600;padding-top:10px}
+.sheet-head button{color:var(--blue);min-height:44px;padding:10px 10px 0;font-size:17px}
+.sheet-head .done{font-weight:600}
+.sheet-body{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:4px 0 calc(16px + var(--sb));flex:1}
+/* フォーム */
+.form{background:var(--card);border-radius:12px;margin:10px 16px 0;overflow:hidden}
+.fr{display:flex;align-items:center;gap:10px;padding:0 16px;min-height:48px;position:relative}
+.fr+.fr::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+.fr>label{flex:none;width:92px;font-size:16px}
+.fr input,.fr select{flex:1;min-width:0;border:0;background:transparent;outline:0;text-align:right;height:46px;-webkit-appearance:none;appearance:none}
+.fr select{text-align:right;text-align-last:right}
+.fr input[type=date],.fr input[type=time]{text-align:right}
+.fr.col{flex-direction:column;align-items:stretch;padding:10px 16px}
+.fr.col>label{width:auto;font-size:13px;color:var(--sub);margin-bottom:6px}
+.fr textarea{width:100%;border:0;background:transparent;outline:0;resize:vertical;min-height:64px}
+.fr .chipwrap .chip{height:36px}
+.switch{position:relative;width:51px;height:31px;flex:none}
+.switch input{opacity:0;width:0;height:0}
+.switch span{position:absolute;inset:0;background:color-mix(in srgb,var(--gray) 30%,transparent);border-radius:16px;transition:.2s}
+.switch span::after{content:"";position:absolute;width:27px;height:27px;left:2px;top:2px;background:#fff;border-radius:50%;box-shadow:0 2px 4px rgba(0,0,0,.25);transition:.2s}
+.switch input:checked+span{background:var(--green)}
+.switch input:checked+span::after{transform:translateX(20px)}
+.foot-note{color:var(--sub);font-size:13px;margin:6px 32px 0}
+/* 写真 */
+.photos{display:flex;gap:8px;flex-wrap:wrap}
+.ph{position:relative;width:76px;height:76px;border-radius:10px;overflow:hidden;background:var(--card2)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.ph .x{position:absolute;top:3px;right:3px;width:24px;height:24px;border-radius:12px;background:rgba(0,0,0,.6);color:#fff;font-size:14px;line-height:24px;text-align:center}
+.thumbs{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.thumbs img{width:56px;height:56px;object-fit:cover;border-radius:8px;background:var(--card2)}
+.viewer{position:fixed;inset:0;z-index:90;background:#000;display:none;align-items:center;justify-content:center;flex-direction:column}
+.viewer.on{display:flex}
+.viewer img{max-width:100%;max-height:82vh;object-fit:contain}
+.viewer .cap{color:#bbb;font-size:13px;margin-top:8px}
+.viewer .close{position:absolute;top:calc(var(--st) + 8px);right:12px;color:#fff;font-size:17px;font-weight:600;min-height:44px;padding:0 12px;background:rgba(255,255,255,.15);border-radius:22px}
+/* スキャナー */
+.scanner{position:fixed;inset:0;z-index:50;background:#000;color:#fff;display:none;flex-direction:column}
+.scanner.on{display:flex}
+.scan-top{display:flex;align-items:center;gap:8px;padding:calc(var(--st) + 4px) 10px 6px}
+.scan-top .ttl{flex:1;text-align:center;font-weight:600}
+.scan-top button{color:#fff;min-height:44px;padding:0 10px;font-size:17px}
+#qr-reader{width:100%;max-width:520px;margin:0 auto;aspect-ratio:1/1;background:#111;position:relative;overflow:hidden}
+#qr-reader video{object-fit:cover}
+#qr-reader.flash-ok{box-shadow:inset 0 0 0 6px var(--green)}
+#qr-reader.flash-ng{box-shadow:inset 0 0 0 6px var(--red)}
+.scan-panel{flex:1;overflow-y:auto;background:var(--bg);color:var(--text);border-radius:14px 14px 0 0;margin-top:-12px;position:relative;padding-bottom:calc(12px + var(--sb))}
+.scan-panel .seg{margin-top:12px}
+.scanlog .cell{min-height:44px;padding:8px 16px}
+.toast{position:fixed;left:50%;bottom:calc(var(--tab-h) + var(--sb) + 18px);transform:translate(-50%,20px);z-index:100;background:rgba(30,30,32,.92);color:#fff;padding:11px 18px;border-radius:22px;font-size:15px;font-weight:600;opacity:0;transition:.25s;pointer-events:none;max-width:88vw;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.muted{color:var(--sub)}
+.mono{font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+
+<!-- ===== ホーム ===== -->
+<section class="view on" id="v-home">
+  <div class="topbar"><div class="row"><h1>ホーム</h1><button class="iconbtn" onclick="renderAll()" aria-label="更新">↻</button></div>
+    <div class="sub" id="home-date"></div></div>
+  <div id="home-notices"></div>
+  <div class="tiles" id="home-tiles"></div>
+  <div class="sec-h"><b>使用中</b><span id="cnt-inuse"></span></div>
+  <div class="group" id="home-inuse"></div>
+  <div class="sec-h"><b>滅菌中・再滅菌中</b><span id="cnt-ster"></span></div>
+  <div class="group" id="home-ster"></div>
+  <div class="sec-h"><b>対応中の修理・故障</b><button style="color:var(--blue);font-size:15px" onclick="tab('repairs')">すべて</button></div>
+  <div class="group" id="home-rep"></div>
+  <div class="sec-h"><b>滅菌期限切れ</b><span class="muted">前回使用から6か月</span></div>
+  <div class="group" id="home-exp"></div>
+</section>
+
+<!-- ===== 機器 ===== -->
+<section class="view" id="v-list">
+  <div class="topbar"><div class="row"><h1>機器</h1><span class="sub" id="list-count"></span></div>
+    <div class="search"><span class="muted">🔍</span><input id="q" type="search" placeholder="品名・品番・SN・保管場所" oninput="renderList()" enterkeyhint="search" autocomplete="off"></div></div>
+  <div class="chips" id="chips-status"></div>
+  <div class="chips" id="chips-cat" style="padding-top:6px"></div>
+  <div style="height:10px"></div>
+  <div class="group" id="list-body"></div>
+</section>
+
+<!-- ===== 修理 ===== -->
+<section class="view" id="v-repairs">
+  <div class="topbar"><div class="row"><h1>修理・故障</h1><button class="iconbtn fill" onclick="pickMachine('修理・故障を記録する機器',id=>openRepairSheet(null,id))" aria-label="新規">＋</button></div>
+    <div class="search"><span class="muted">🔍</span><input id="rq" type="search" placeholder="品名・SN・症状・依頼先" oninput="renderRepairs()" autocomplete="off"></div></div>
+  <div class="seg" id="rep-seg"><button class="on" data-v="open" onclick="setRepSeg('open')">対応中</button><button data-v="all" onclick="setRepSeg('all')">すべて</button></div>
+  <div style="height:10px"></div>
+  <div class="group" id="rep-body"></div>
+</section>
+
+<!-- ===== 設定 ===== -->
+<section class="view" id="v-settings">
+  <div class="topbar"><div class="row"><h1>設定</h1></div></div>
+  <div class="sec-h"><b>バックアップ・PCとの受け渡し</b></div>
+  <div class="group">
+    <div class="cell"><div class="main"><div class="t">最終バックアップ</div><div class="s" id="bk-last"></div></div></div>
+    <button class="cell tap" onclick="exportBackup(false)"><span>📤</span><div class="main"><div class="t">書き出し（写真なし・軽量）</div><div class="s">PC版でも読み込めます</div></div><span class="chev">›</span></button>
+    <button class="cell tap" onclick="exportBackup(true)"><span>🖼</span><div class="main"><div class="t">書き出し（写真あり）</div><div class="s">修理記録の写真も含めます</div></div><span class="chev">›</span></button>
+    <button class="cell tap" onclick="document.getElementById('importfile').click()"><span>📥</span><div class="main"><div class="t" style="color:var(--red)">ファイルから復元</div><div class="s">PC版のバックアップも読み込めます（今のデータは置き換わります）</div></div><span class="chev">›</span></button>
+  </div>
+  <input type="file" id="importfile" accept=".json,application/json" class="hidden" onchange="importBackupFile(this)">
+  <p class="foot-note">共有メニューから「ファイルに保存」「AirDrop」「メール」などを選べます。PCとはこのファイルでデータを受け渡します（自動同期はしません）。</p>
+  <div class="sec-h"><b>保存容量</b></div>
+  <div class="group">
+    <div class="cell"><div class="main"><div class="t" id="st-main"></div><div class="s" id="st-sub"></div></div></div>
+  </div>
+  <div class="sec-h"><b>この端末での使い方</b></div>
+  <div class="group">
+    <div class="cell"><div class="main"><div class="t">ホーム画面に追加</div><div class="s" id="st-pwa"></div></div></div>
+  </div>
+  <p class="foot-note">Safari で開き、共有ボタン（□↑）→「ホーム画面に追加」で、アプリのように全画面で使えます。Safari のまま使うと、しばらく開かない期間があった場合に端末内のデータが消える場合があるため、必ずホーム画面に追加して使ってください。なお、Safari とホーム画面のアプリでは保存場所が別になります（データの復元はホーム画面のアプリで行ってください）。</p>
+  <div class="sec-h"><b>このアプリについて</b></div>
+  <div class="group">
+    <div class="cell"><div class="main"><div class="t">手術室 内視鏡・滅菌物管理（スマホ版）</div><div class="s">機器の登録・マスター管理・集計はPC版で行います</div></div></div>
+  </div>
+</section>
+
+<!-- ===== 機器詳細（プッシュ画面） ===== -->
+<div class="page" id="p-detail">
+  <div class="pagebar"><button class="back" onclick="closeDetail()">‹ 戻る</button><div class="ttl" id="d-bar"></div></div>
+  <div id="d-body"></div>
+</div>
+
+<!-- ===== スキャナー ===== -->
+<div class="scanner" id="scanner">
+  <div class="scan-top"><button onclick="closeScanner()">閉じる</button><div class="ttl">QRスキャン</div><button id="torch-btn" onclick="toggleTorch()" class="hidden">🔦</button></div>
+  <div id="qr-reader"></div>
+  <div class="scan-panel">
+    <div class="seg" id="scan-seg"><button class="on" onclick="setScanMode('one')" data-v="one">1件ずつ確認</button><button onclick="setScanMode('batch')" data-v="batch">連続で一括処理</button></div>
+    <div id="batch-opts" class="hidden">
+      <div class="chips" id="batch-acts"></div>
+      <div class="form" id="batch-usage" style="margin-top:8px">
+        <div class="fr"><label>診療科</label><select id="b-dept"></select></div>
+        <div class="fr"><label>手術室</label><select id="b-or"></select></div>
+      </div>
+    </div>
+    <div class="form">
+      <div class="fr"><label>コード入力</label><input id="manual-code" placeholder="読めないときは手入力" enterkeyhint="go" autocapitalize="off" autocomplete="off" onkeydown="if(event.key==='Enter'){onCode(this.value);this.value='';this.blur();}"></div>
+    </div>
+    <p class="foot-note" id="scan-msg">QRコードを枠の中に写してください。</p>
+    <div class="sec-h"><b>読み取り履歴</b><span id="scan-cnt"></span></div>
+    <div class="group scanlog" id="scan-log"><div class="empty">まだありません</div></div>
+  </div>
+</div>
+
+<!-- ===== ボトムシート ===== -->
+<div class="sheet-bg" id="sheet-bg" onclick="closeSheet()"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="sheet-head"><button id="sh-left" onclick="closeSheet()">キャンセル</button><div class="ttl" id="sh-title"></div><button id="sh-right" class="done"></button></div>
+  <div class="sheet-body" id="sh-body"></div>
+</div>
+
+<!-- 写真ビューア -->
+<div class="viewer" id="viewer" onclick="if(event.target===this)closeViewer()"><button class="close" onclick="closeViewer()">閉じる</button><img id="viewer-img" alt="写真"><div class="cap" id="viewer-cap"></div></div>
+<input type="file" id="ph-cam" accept="image/*" capture="environment" class="hidden" onchange="addPhotos(this)">
+<input type="file" id="ph-lib" accept="image/*" multiple class="hidden" onchange="addPhotos(this)">
+
+<div class="toast" id="toast"></div>
+
+<!-- ===== タブバー ===== -->
+<nav class="tabbar">
+  <button class="tab on" data-t="home" onclick="tab('home')"><span class="ic">🏠</span>ホーム</button>
+  <button class="tab" data-t="list" onclick="tab('list')"><span class="ic">🔬</span>機器</button>
+  <button class="tab scan" onclick="openScanner()" aria-label="スキャン"><span class="bubble">⌗</span>スキャン</button>
+  <button class="tab" data-t="repairs" onclick="tab('repairs')"><span class="ic">🛠</span>修理</button>
+  <button class="tab" data-t="settings" onclick="tab('settings')"><span class="ic">⚙️</span>設定</button>
+</nav>
+
+<script>
+let db={instruments:[],repairs:[],usages:[],seq:{inst:0,rep:0,use:0}};
+let idb=null, idbOK=false, _persisted=null, _saveErrShown=false;
+const _thumbCache=new Map();
+function renderMasters(){}   // PC版の共通処理から呼ばれる（スマホ版では不要）
+/* ===== ここからPC版と共通の業務ロジック（PC版から自動で取り込み） ===== */
+const KEY='endoscope_mgr_v1';
+const DEF_DEPTS=['泌尿器科','外科','消化器外科','整形外科','耳鼻咽喉科','産婦人科','脳神経外科','呼吸器外科','眼科'];
+const DEF_ORS=['OR1','OR2','OR3','OR4','OR5','OR6'];
+const DEF_STER=['高圧蒸気（オートクレーブ）','EOG（酸化エチレンガス）','過酸化水素ガスプラズマ','過酸化水素低温ガス','フタラール（高水準消毒）','その他'];
+const DEF_MAKERS=['OLYMPUS','KARL STORZ','STRYKER','リチャード・ウルフ','HOYA/PENTAX','その他'];
+const DEF_LOCATIONS=['OR材料室 A-3','OR材料室 B-1','中央材料室(CSSD)','OR1','OR2','OR3','サービス預り'];
+const DEF_CATS=['硬性鏡','ライトガイド','カメラヘッド','トロッカー','鉗子'];
+const DEF_SUBCATS=['腹腔鏡','関節鏡','膀胱鏡','鼻内視鏡','脊椎内視鏡','子宮鏡','その他'];
+const DEF_VENDORS=['OLYMPUSサービス','KARL STORZサービス','STRYKERサービス','院内ME'];
+const MASTERS=[
+  {key:'makers',label:'メーカー',coll:'instruments',field:'maker'},
+  {key:'locations',label:'保管場所',coll:'instruments',field:'loc'},
+  {key:'cats',label:'カテゴリ',coll:'instruments',field:'cat'},
+  {key:'subcats',label:'硬性鏡の分類',coll:'instruments',field:'subcat'},
+  {key:'sterMethods',label:'滅菌方法',coll:'instruments',field:'sterMethod'},
+  {key:'depts',label:'診療科',coll:'usages',field:'dept'},
+  {key:'ors',label:'手術室',coll:'usages',field:'or'},
+  {key:'vendors',label:'修理依頼先',coll:'repairs',field:'vendor'},
+];
+const MASTER_DEFAULTS={makers:DEF_MAKERS,locations:DEF_LOCATIONS,cats:DEF_CATS,subcats:DEF_SUBCATS,sterMethods:DEF_STER,depts:DEF_DEPTS,ors:DEF_ORS,vendors:DEF_VENDORS};
+function normalizeDb(){
+  if(!Array.isArray(db.instruments)) db.instruments=[]; if(!Array.isArray(db.repairs)) db.repairs=[];
+  if(!db.seq) db.seq={inst:0,rep:0,use:0};
+  if(!db.usages) db.usages=[]; if(db.seq.use==null) db.seq.use=0;
+  if(!db.settings) db.settings={};
+  MASTERS.forEach(m=>{ if(!Array.isArray(db.settings[m.key])) db.settings[m.key]=[...MASTER_DEFAULTS[m.key]]; });
+  // 補正：修理中だが「修理中」の修理記録が無い（保留・連絡済みのみ）機器は故障中へ
+  db.instruments.forEach(x=>{ if(x.status==='修理中'){
+    const openReps=db.repairs.filter(r=>r.instId===x.id && !repClosed(r.status));
+    if(openReps.length && !openReps.some(r=>r.status==='修理中')) x.status='故障中';
+  }});
+  // 既存の修理記録の日付の書き方をそろえる（並び順を正しくするため）
+  db.repairs.forEach(r=>{ r.date=normDate(r.date); if(r.reqDate) r.reqDate=normDate(r.reqDate); if(r.retDate) r.retDate=normDate(r.retDate); });
+  applyAutoReset(); renderMasters(); }
+function learnMaster(list,val){ val=(val||'').trim(); if(val && !db.settings[list].includes(val)){ db.settings[list].push(val); } }
+function esc(s){ return (s??'').toString().replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function pad(n){ return String(n).padStart(4,'0'); }
+function usageOf(id){ return db.usages.filter(u=>u.instId===id); }
+function repairsOf(id){ return db.repairs.filter(r=>r.instId===id); }
+function repDateDesc(a,b){ return (b.date||'').localeCompare(a.date||'') || String(b.id||'').localeCompare(String(a.id||'')); }
+function repClosed(s){ return s==='完了'||s==='修理交換'||s==='修理不可'; }
+function hasOpenRepair(id){ return db.repairs.some(r=>r.instId===id && !repClosed(r.status)); }
+const STER_DAYS=183;
+function lastUseDate(id){ const ds=usageOf(id).map(u=>u.date).filter(Boolean).sort(); return ds.length?ds[ds.length-1]:''; }
+function daysSince(d){ return Math.floor((Date.now()-new Date(d+'T00:00:00').getTime())/864e5); }
+function sterStatus(x){
+  if(x.status==='廃棄') return {key:'廃棄',label:'廃棄',lu:''};
+  if(x.status==='運用対象外') return {key:'運用対象外',label:'運用対象外',lu:lastUseDate(x.id)};
+  if(x.sterFree) return {key:'未滅菌',label:'未滅菌',lu:lastUseDate(x.id)};
+  const lu=lastUseDate(x.id);
+  if(!lu) return {key:'記録なし',label:'使用記録なし',lu:''};
+  const d=daysSince(lu);
+  if(d>=STER_DAYS) return {key:'期限切れ',label:`期限切れ (${d}日経過)`,lu};
+  return {key:'滅菌済',label:`OK (残 ${STER_DAYS-d}日)`,lu};
+}
+function statusLabel(x){ return (x.sterFree && x.status==='使用可') ? '未滅菌' : x.status; }
+function inst(id){ return db.instruments.find(x=>x.id===id); }
+function normDate(s){ s=(s||'').trim(); if(!s) return '';
+  const m=s.replace(/[年月\/.．／]/g,'-').replace(/日/g,'').replace(/-+$/,'').match(/^(\d{4})(?:-(\d{1,2}))?(?:-(\d{1,2}))?$/);
+  if(!m) return s; return m[1]+(m[2]?'-'+m[2].padStart(2,'0'):'')+(m[3]?'-'+m[3].padStart(2,'0'):''); }
+function altInstOf(r){
+  if(r.altInstId) return inst(r.altInstId)||null;
+  if(r.altSN) return db.instruments.find(x=>x.sn===r.altSN)||null;
+  return null;
+}
+const DEF_RESET_HOURS=12;
+function resetHoursOf(x){ return Number(x.resetHours)>0 ? Number(x.resetHours) : DEF_RESET_HOURS; }
+function applyAutoReset(){
+  const now=Date.now(); let changed=false;
+  db.instruments.forEach(x=>{
+    if((x.status==='使用中'||x.status==='再滅菌中'||x.status==='滅菌中') && x.useStartAt){
+      if(now - x.useStartAt >= resetHoursOf(x)*3600*1000){ x.status='使用可'; x.useStartAt=null; changed=true; }
+    }
+  });
+  if(changed) save();
+  return changed;
+}
+function resetRemainText(x){
+  if((x.status!=='使用中'&&x.status!=='再滅菌中'&&x.status!=='滅菌中') || !x.useStartAt) return '';
+  const ms=x.useStartAt + resetHoursOf(x)*3600*1000 - Date.now();
+  if(ms<=0) return '間もなく自動リセット';
+  const h=Math.floor(ms/3600000), m=Math.floor((ms%3600000)/60000);
+  return `自動リセットまで 残り${h}時間${m}分`;
+}
+function linksOf(id){ const x=inst(id); return ((x&&x.links)||[]).map(inst).filter(Boolean); }
+function applyGroupStatus(instId,s,startTs){
+  const x=inst(instId); if(!x) return;
+  [instId, ...((x.links)||[])].forEach(i=>{ const t=inst(i); if(!t) return;
+    if(t.status==='廃棄'||t.status==='返却済') return;   // どの機器も自動では変更しない
+    // リンク機器は保護（故障中・修理中・貸出中は連動させない）。本体を直接操作した場合は変更可
+    if(i!==instId && (t.status==='故障中'||t.status==='修理中'||t.status==='貸出中'||t.status==='運用対象外')) return;
+    t.status=s; t.useStartAt = (s==='使用中'||s==='再滅菌中'||s==='滅菌中')? (startTs||Date.now()) : null; });
+}
+function usageStartTs(date,time){
+  if(!date) return Date.now();
+  const ms=new Date(date+'T'+((time&&time.length>=4)?time:'00:00')+':00').getTime();
+  return isNaN(ms)? Date.now() : ms;
+}
+function statusForUsageType(type){
+  return ({'手術使用':'使用中','貸出':'貸出中','返却':'使用可','滅菌完了':'使用可','滅菌':'滅菌中','再滅菌':'再滅菌中'})[type] || null;
+}
+function applyUsageStatus(instId,type,startTs){
+  const s=statusForUsageType(type); if(s) applyGroupStatus(instId,s,startTs);
+}
+function recordUsageGroup(primaryId, data){
+  const push=i=>{ db.seq.use++; db.usages.push(Object.assign({id:'USE-'+pad(db.seq.use),instId:i},data)); };
+  push(primaryId);
+  ((inst(primaryId)&&inst(primaryId).links)||[]).forEach(i=>{ const t=inst(i); if(!t) return;
+    if(t.status==='廃棄'||t.status==='故障中'||t.status==='修理中'||t.status==='返却済'||t.status==='運用対象外') return;
+    push(i);
+  });
+}
+function nowTime(){ const d=new Date(); return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0'); }
+function qrCodeValue(x){ return (x.barcode&&x.barcode.trim()) ? x.barcode.trim() : x.id; }
+function findByCode(code){
+  code=(code||'').trim();
+  return db.instruments.find(i=>qrCodeValue(i)===code)
+      || db.instruments.find(i=>(i.barcode||'').trim()===code)
+      || db.instruments.find(i=>i.sn===code)
+      || db.instruments.find(i=>i.id===code);
+}
+const PHOTO_MAX=5, PHOTO_EDGE=1280, PHOTO_Q=0.72, THUMB_EDGE=240;
+function newPhotoId(){ return 'PH-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2,7); }
+function compressImage(file,edge,q){ return new Promise((res,rej)=>{
+  const url=URL.createObjectURL(file); const img=new Image();
+  img.onload=()=>{ const sc=Math.min(1,edge/Math.max(img.naturalWidth,img.naturalHeight));
+    const c=document.createElement('canvas'); c.width=Math.max(1,Math.round(img.naturalWidth*sc)); c.height=Math.max(1,Math.round(img.naturalHeight*sc));
+    const cx=c.getContext('2d'); cx.fillStyle='#fff'; cx.fillRect(0,0,c.width,c.height); cx.drawImage(img,0,0,c.width,c.height);
+    URL.revokeObjectURL(url);
+    // toBlob が応答しない環境があるため、確実に動く toDataURL で JPEG 化する
+    try{ const b=dataURLToBlob(c.toDataURL('image/jpeg',q)); if(!b.size) throw 0; res({blob:b,w:c.width,h:c.height}); }
+    catch(e){ rej(new Error('画像の変換に失敗しました')); } };
+  img.onerror=()=>{ URL.revokeObjectURL(url); rej(new Error('この画像は読み込めません（HEIC形式などは、JPEGで撮影・保存したものをお使いください）')); };
+  img.src=url; }); }
+function photoGet(id){ return idbOK? idbTx('photos','readonly',s=>s.get(id)) : Promise.resolve(null); }
+async function photoThumbUrl(id){
+  if(_thumbCache.has(id)) return _thumbCache.get(id);
+  const p=await photoGet(id); if(!p) return null;
+  const u=URL.createObjectURL(p.thumb||p.blob); _thumbCache.set(id,u); return u; }
+function deletePhotos(ids){
+  if(!idbOK || !ids || !ids.length) return Promise.resolve();
+  ids.forEach(id=>{ const u=_thumbCache.get(id); if(u){ URL.revokeObjectURL(u); _thumbCache.delete(id); } });
+  return idbTx('photos','readwrite',s=>{ ids.forEach(id=>s.delete(id)); }).catch(e=>console.warn(e)); }
+function dataURLToBlob(u){ const [head,b64]=u.split(','); const type=(head.match(/data:([^;]+)/)||[])[1]||'image/jpeg';
+  const bin=atob(b64); const a=new Uint8Array(bin.length); for(let i=0;i<bin.length;i++) a[i]=bin.charCodeAt(i); return new Blob([a],{type}); }
+function blobToDataURL(b){ return new Promise((res,rej)=>{ const r=new FileReader(); r.onload=()=>res(r.result); r.onerror=()=>rej(r.error); r.readAsDataURL(b); }); }
+const IDB_NAME='endoscope_mgr', IDB_VER=1;
+function idbOpen(){ return new Promise((res,rej)=>{
+  if(!window.indexedDB) return rej(new Error('このブラウザは IndexedDB に対応していません'));
+  const rq=indexedDB.open(IDB_NAME,IDB_VER);
+  rq.onupgradeneeded=()=>{ const d=rq.result;
+    if(!d.objectStoreNames.contains('kv')) d.createObjectStore('kv');
+    if(!d.objectStoreNames.contains('photos')){ const s=d.createObjectStore('photos',{keyPath:'id'}); s.createIndex('repId','repId'); } };
+  rq.onsuccess=()=>res(rq.result); rq.onerror=()=>rej(rq.error||new Error('IndexedDB を開けません')); }); }
+function idbTx(store,mode,fn){ return new Promise((res,rej)=>{
+  const tx=idb.transaction(store,mode); const st=tx.objectStore(store); let out;
+  const r=fn(st); if(r && 'onsuccess' in r) r.onsuccess=()=>{ out=r.result; };
+  tx.oncomplete=()=>res(out); tx.onerror=()=>rej(tx.error); tx.onabort=()=>rej(tx.error||new Error('保存が中断されました')); }); }
+const kvGet=k=>idbTx('kv','readonly',s=>s.get(k));
+const kvSet=(k,v)=>idbTx('kv','readwrite',s=>s.put(v,k));
+function save(){
+  const snap=JSON.stringify(db);
+  if(!idbOK){ try{ localStorage.setItem(KEY,snap); }catch(e){ alert('保存できませんでした（容量不足の可能性）：'+e.message); } return; }
+  kvSet('db',snap).then(()=>{ _saveErrShown=false; }).catch(e=>{ if(!_saveErrShown){ _saveErrShown=true; alert('保存に失敗しました：'+(e&&e.message||e)); } });
+}
+async function requestPersist(){ try{
+  if(navigator.storage && navigator.storage.persisted){ _persisted=await navigator.storage.persisted();
+    if(!_persisted && navigator.storage.persist) _persisted=await navigator.storage.persist(); } }catch(e){} }
+const BK_KEY='endoscope_last_backup', BK_REMIND_DAYS=30;
+function lastBackup(){ try{ return JSON.parse(localStorage.getItem(BK_KEY)||'null'); }catch(e){ return null; } }
+function fmtBytes(b){ if(b<1024) return b+' B'; if(b<1048576) return (b/1024).toFixed(1)+' KB'; if(b<1073741824) return (b/1048576).toFixed(1)+' MB'; return (b/1073741824).toFixed(2)+' GB'; }
+
+/* ===== 共通ロジックここまで ===== */
+
+/* ---------- 起動 ---------- */
+async function boot(){
+  try{ idb=await idbOpen(); idbOK=true;
+    const s=await kvGet('db'); if(s) db=JSON.parse(s);
+    requestPersist();
+  }catch(e){ idbOK=false; try{ const s=localStorage.getItem(KEY); if(s) db=JSON.parse(s); }catch(e2){ setTimeout(()=>alert('この環境ではデータを保存できません（プライベートブラウズ等）。通常のモードで開いてください。'),300); } }
+  normalizeDb(); renderAll();
+}
+const isStandalone=()=>window.navigator.standalone===true || matchMedia('(display-mode: standalone)').matches;
+let curTab='home';
+function tab(t){
+  if(curDetail){ document.getElementById('p-detail').classList.remove('on'); curDetail=null; }
+  curTab=t;
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('on',v.id==='v-'+t));
+  document.querySelectorAll('.tab[data-t]').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  window.scrollTo(0,0); renderCur();
+}
+function renderCur(){ if(curTab==='home') renderHome(); else if(curTab==='list') renderList(); else if(curTab==='repairs') renderRepairs(); else renderSettings(); }
+function renderAll(){ applyAutoReset(); renderCur(); if(curDetail) renderDetail(); }
+function toast(m){ const t=document.getElementById('toast'); t.textContent=m; t.classList.add('on'); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove('on'),1900); }
+const st=s=>`<span class="badge st-${esc(s)}">${esc(s)}</span>`;
+const today=()=>{ const d=new Date(); return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'); };
+function faultBadge(x){ return (hasOpenRepair(x.id)&&!['故障中','修理中','廃棄','運用対象外'].includes(x.status))?' <span class="badge fault">⚠ 故障あり</span>':''; }
+function elapsed(ts){ if(!ts) return ''; const m=Math.max(0,Math.floor((Date.now()-ts)/60000)); return m<60? m+'分前' : Math.floor(m/60)+'時間'+(m%60)+'分前'; }
+
+/* ---------- ホーム ---------- */
+function renderHome(){
+  applyAutoReset();
+  const I=db.instruments, d=new Date();
+  document.getElementById('home-date').textContent=d.toLocaleDateString('ja-JP',{year:'numeric',month:'long',day:'numeric',weekday:'short'});
+  // お知らせ
+  let n='';
+  if(!isStandalone()) n+=`<div class="notice info"><span>📲</span><div style="flex:1">ホーム画面に追加して使ってください（データ保護のため）。<br><span class="muted" style="font-size:13px">共有ボタン □↑ →「ホーム画面に追加」。Safari とホーム画面のアプリはデータが別々なので、データの復元は追加したアプリを開いてから行ってください。</span></div></div>`;
+  const has=I.length||db.repairs.length||db.usages.length, b=lastBackup(), days=b?Math.floor((Date.now()-new Date(b.at).getTime())/864e5):null;
+  if(has && (days===null||days>=30)) n+=`<div class="notice warn"><span>💾</span><div style="flex:1">${days===null?'この端末ではまだバックアップしていません。':`最後のバックアップから${days}日たっています。`}</div><button onclick="tab('settings')">開く</button></div>`;
+  if(!idbOK) n+=`<div class="notice warn"><span>⚠️</span><div>このブラウザでは写真を保存できません。</div></div>`;
+  document.getElementById('home-notices').innerHTML=n;
+  const cnt=s=>I.filter(x=>x.status===s).length;
+  const tiles=[['使用可',cnt('使用可'),'var(--green)'],['使用中',cnt('使用中'),'var(--blue)'],['滅菌中',cnt('滅菌中')+cnt('再滅菌中'),'#00a884','滅菌'],['故障・修理',cnt('故障中')+cnt('修理中'),'var(--red)','故障'],
+    ['貸出中',cnt('貸出中'),'var(--indigo)'],['レンタル等',I.filter(x=>x.rental&&x.status!=='返却済').length,'var(--orange)','__rental'],['期限切れ',I.filter(x=>sterStatus(x).key==='期限切れ').length,'var(--red)','__exp'],['登録',I.length,'var(--text)','__all']];
+  document.getElementById('home-tiles').innerHTML=tiles.map(t=>`<button class="tile" onclick="jumpList('${t[3]||t[0]}')"><div class="n" style="color:${t[2]}">${t[1]}</div><div class="l">${t[0]}</div></button>`).join('');
+  // 使用中
+  const inuse=I.filter(x=>x.status==='使用中').sort((a,b)=>(a.useStartAt||0)-(b.useStartAt||0));
+  document.getElementById('cnt-inuse').textContent=inuse.length+'件';
+  document.getElementById('home-inuse').innerHTML=inuse.length? inuse.map(x=>`<div class="cell"><button class="main" style="text-align:left" onclick="openDetail('${x.id}')"><div class="t">${esc(x.name)}${faultBadge(x)}</div><div class="s">SN:${esc(x.sn||'-')} ・ ${elapsed(x.useStartAt)}${linksOf(x.id).length?' ・ 🔗'+linksOf(x.id).length:''}</div></button><button class="smallbtn" onclick="doAction('${x.id}','done')">滅菌完了</button></div>`).join('') : '<div class="empty">使用中の機器はありません</div>';
+  const ster=I.filter(x=>x.status==='滅菌中'||x.status==='再滅菌中').sort((a,b)=>a.name.localeCompare(b.name,'ja'));
+  document.getElementById('cnt-ster').textContent=ster.length+'件';
+  document.getElementById('home-ster').innerHTML=ster.length? ster.map(x=>`<div class="cell"><button class="main" style="text-align:left" onclick="openDetail('${x.id}')"><div class="t">${esc(x.name)}</div><div class="s">${st(x.status)} SN:${esc(x.sn||'-')} ・ ${elapsed(x.useStartAt)}</div></button><button class="smallbtn" onclick="doAction('${x.id}','done')">完了</button></div>`).join('') : '<div class="empty">ありません</div>';
+  const open=db.repairs.filter(r=>!repClosed(r.status)&&(inst(r.instId)||{}).status!=='運用対象外').sort(repDateDesc).slice(0,5);
+  document.getElementById('home-rep').innerHTML=open.length? open.map(repCell).join('') : '<div class="empty">対応中の修理はありません</div>';
+  const exp=I.filter(x=>sterStatus(x).key==='期限切れ').sort((a,b)=>(sterStatus(a).lu||'').localeCompare(sterStatus(b).lu||''));
+  document.getElementById('home-exp').innerHTML=exp.length? exp.slice(0,6).map(x=>`<button class="cell tap" onclick="openDetail('${x.id}')"><div class="main"><div class="t">${esc(x.name)}</div><div class="s ster-期限切れ">${esc(sterStatus(x).label)} ・ 前回 ${esc(sterStatus(x).lu)}</div></div><span class="chev">›</span></button>`).join('')+(exp.length>6?`<button class="cell tap" onclick="jumpList('__exp')"><div class="main" style="color:var(--blue)">すべて表示（${exp.length}件）</div></button>`:'') : '<div class="empty">期限切れの機器はありません</div>';
+}
+function jumpList(k){
+  listF={status:'__genyaku',cat:'',ster:''};
+  if(k==='故障') listF.status='__fault'; else if(k==='滅菌') listF.status='__ster'; else if(k==='__rental') listF.cat='__rental';
+  else if(k==='__exp') listF.ster='期限切れ'; else if(k==='__all') listF.status=''; else listF.status=k;
+  document.getElementById('q').value=''; tab('list');
+}
+
+/* ---------- 機器一覧 ---------- */
+let listF={status:'__genyaku',cat:'',ster:''};
+const STATUS_CHIPS=[['__genyaku','現役'],['使用可','使用可'],['使用中','使用中'],['__ster','滅菌中'],['__fault','故障・修理'],['貸出中','貸出中'],['運用対象外','運用対象外'],['廃棄','廃棄'],['','すべて']];
+function setListF(k,v){ listF[k]=(listF[k]===v && k!=='status')?'':v; renderList(); }
+function renderList(){
+  applyAutoReset();
+  document.getElementById('chips-status').innerHTML=STATUS_CHIPS.map(([v,l])=>`<button class="chip ${listF.status===v?'on':''}" onclick="setListF('status','${v}')">${l}</button>`).join('')
+    +(listF.ster?`<button class="chip on" onclick="listF.ster='';renderList()">期限切れ ✕</button>`:'');
+  const used=new Set(db.instruments.map(x=>x.cat).filter(Boolean)); const cats=(db.settings.cats||[]).filter(c=>used.has(c)); used.forEach(c=>{ if(!cats.includes(c)) cats.push(c); });
+  document.getElementById('chips-cat').innerHTML=`<button class="chip ${!listF.cat?'on':''}" onclick="setListF('cat','')">全カテゴリ</button><button class="chip ${listF.cat==='__rental'?'on':''}" onclick="setListF('cat','__rental')">レンタル/デモ/代替</button>`
+    +cats.map(c=>`<button class="chip ${listF.cat===c?'on':''}" onclick="setListF('cat',${JSON.stringify(c).replace(/"/g,'&quot;')})">${esc(c)}</button>`).join('');
+  const q=document.getElementById('q').value.trim().toLowerCase(), fs=listF.status, fc=listF.cat;
+  const rows=db.instruments.filter(x=>{
+    if(fs==='__genyaku'){ if(['廃棄','運用対象外','返却済'].includes(x.status)) return false; }
+    else if(fs==='__ster'){ if(x.status!=='滅菌中'&&x.status!=='再滅菌中') return false; }
+    else if(fs==='__fault'){ if(x.status!=='故障中'&&x.status!=='修理中') return false; }
+    else if(fs && x.status!==fs) return false;
+    if(fc==='__rental'){ if(!x.rental) return false; } else if(fc && x.cat!==fc) return false;
+    if(listF.ster && sterStatus(x).key!==listF.ster) return false;
+    if(q){ const s=`${x.name} ${x.model} ${x.sn} ${x.loc} ${x.maker} ${x.subcat||''}`.toLowerCase(); if(!s.includes(q)) return false; }
+    return true;
+  }).sort((a,b)=>(a.name||'').localeCompare(b.name||'','ja')||(a.sn||'').localeCompare(b.sn||''));
+  document.getElementById('list-count').textContent=rows.length+'件';
+  const lim=300;
+  document.getElementById('list-body').innerHTML=rows.length? rows.slice(0,lim).map(x=>{ const ss=sterStatus(x);
+    return `<button class="cell tap" onclick="openDetail('${x.id}')"><div class="main"><div class="t">${esc(x.name)}</div><div class="s">${esc(x.model||'')} ・ SN:${esc(x.sn||'-')}${ss.key==='期限切れ'?' ・ <span class="ster-期限切れ">期限切れ</span>':''}</div></div>${st(statusLabel(x))}${faultBadge(x)}<span class="chev">›</span></button>`; }).join('')
+    +(rows.length>lim?`<div class="empty">先頭${lim}件を表示中。検索で絞り込んでください。</div>`:'') : '<div class="empty">該当する機器がありません</div>';
+}
+
+/* ---------- 機器詳細 ---------- */
+let curDetail=null;
+function openDetail(id){ curDetail=id; renderDetail(); document.getElementById('p-detail').classList.add('on'); document.getElementById('p-detail').scrollTop=0; }
+function closeDetail(){ document.getElementById('p-detail').classList.remove('on'); curDetail=null; renderCur(); }
+function renderDetail(){
+  const x=inst(curDetail); if(!x){ closeDetail(); return; }
+  applyAutoReset();
+  const ss=sterStatus(x), links=linksOf(x.id), s=x.status;
+  document.getElementById('d-bar').textContent=x.name;
+  const kv=[['品番',x.model],['SN',x.sn],['メーカー',x.maker],['カテゴリ',x.cat+(x.cat==='硬性鏡'&&x.subcat?' / '+x.subcat:'')],['保管場所',x.loc],['滅菌方法',x.sterMethod],
+    ['滅菌状態',`<span class="${ss.key==='期限切れ'?'ster-期限切れ':''}">${esc(ss.label)}</span>`],['前回使用',ss.lu||lastUseDate(x.id)],['自動リセット',resetRemainText(x)||(resetHoursOf(x)+'時間')],
+    ['リンク機器',links.map(l=>`<a href="#" onclick="openDetail('${l.id}');return false" style="color:var(--blue)">${esc(l.name)}</a>`).join('<br>')],
+    ...(x.rental?[['受取日',x.recvDate],['返却日',x.returnDate]]:[]),['廃棄日',s==='廃棄'?x.scrapDate:''],['備考',x.note]].filter(r=>r[1]);
+  const can=(...a)=>a.includes(s);
+  const A=[
+    ['▶','使用開始','start',!can('廃棄','返却済'),'primary'],
+    ['🧼','滅菌','ster',!can('廃棄','返却済')],
+    ['♻️','再滅菌','rester',!can('廃棄','返却済')],
+    ['✅','滅菌完了','done',can('使用中','滅菌中','再滅菌中')],
+    ['■','使用終了','end',can('使用中','貸出中','滅菌中','再滅菌中')],
+    [s==='貸出中'?'📥':'📤',s==='貸出中'?'返却':'貸出',s==='貸出中'?'back':'lend',!can('廃棄','返却済')],
+    ['🛠','故障・修理','repair',true,'danger'],
+    ...(x.rental&&s!=='返却済'?[['📦','レンタル返却','rental',true]]:[]),
+  ];
+  const us=usageOf(x.id).sort((a,b)=>((b.date||'')+(b.time||'')).localeCompare((a.date||'')+(a.time||'')));
+  const isSter=t=>t==='滅菌'||t==='再滅菌';
+  const reps=db.repairs.filter(r=>r.instId===x.id).sort(repDateDesc);
+  document.getElementById('d-body').innerHTML=`
+    <div class="hero"><h2>${esc(x.name)}</h2><div>${st(statusLabel(x))}${faultBadge(x)}${x.rental?' <span class="badge" style="background:color-mix(in srgb,var(--orange) 18%,transparent);color:var(--orange)">レンタル/デモ/代替</span>':''}</div></div>
+    <div class="actions">${A.map(a=>`<button class="act ${a[4]||''}" ${a[3]?'':'disabled'} onclick="doAction('${x.id}','${a[2]}')"><span class="ic">${a[0]}</span>${a[1]}</button>`).join('')}</div>
+    <div class="sec-h"><b>機器情報</b><span>${esc(x.id)}</span></div>
+    <div class="group kv">${kv.map(r=>`<div class="k">${r[0]}</div><div class="v">${['滅菌状態','リンク機器'].includes(r[0])?r[1]:esc(r[1])}</div>`).join('')}</div>
+    <div class="sec-h"><b>使用記録</b><span>使用 ${us.filter(u=>!isSter(u.type)).length}回 ・ 滅菌 ${us.filter(u=>isSter(u.type)).length}回</span></div>
+    <div class="group">${us.length? us.slice(0,15).map(u=>`<button class="cell tap" onclick="openUsageSheet('${x.id}','${u.id}')"><div class="main"><div class="t">${esc(u.type||'')} <span class="muted mono" style="font-size:15px">${esc(u.date||'')} ${esc(u.time||'')}</span></div><div class="s">${[u.dept,u.or,u.proc||u.note].filter(Boolean).map(esc).join(' ・ ')||'—'}</div></div><span class="chev">›</span></button>`).join('')+(us.length>15?`<div class="empty">ほか ${us.length-15}件（PC版の使用記録一覧で確認できます）</div>`:'') : '<div class="empty">使用記録はありません</div>'}</div>
+    <div class="sec-h"><b>修理・故障履歴</b><button style="color:var(--blue);font-size:15px" onclick="openRepairSheet(null,'${x.id}')">＋ 記録</button></div>
+    <div class="group">${reps.length? reps.map(repCell).join('') : '<div class="empty">履歴はありません</div>'}</div>`;
+  fillThumbs(document.getElementById('d-body'));
+}
+function repCell(r){ const x=inst(r.instId)||{}; const n=(r.photoIds||[]).length;
+  return `<button class="cell tap" onclick="openRepairSheet('${r.id}')" style="align-items:flex-start"><div class="main"><div class="t">${esc(x.name||'（削除された機器）')} ${st(r.status)}</div>
+    <div class="s">${esc(r.date||'日付未入力')} ・ ${esc(r.type||'')}${r.cost?' ・ ¥'+Number(r.cost).toLocaleString():''}${n?' ・ 📷'+n:''}</div>
+    ${r.desc?`<div class="s" style="white-space:normal">${esc(r.desc)}</div>`:''}${n?`<div class="thumbs" data-rep="${r.id}"></div>`:''}</div><span class="chev">›</span></button>`; }
+function fillThumbs(root){ root.querySelectorAll('[data-rep]').forEach(box=>{ const r=db.repairs.find(z=>z.id===box.dataset.rep); if(!r) return;
+  box.innerHTML=(r.photoIds||[]).map(id=>`<img data-ph="${id}" alt="">`).join('');
+  (r.photoIds||[]).forEach(async id=>{ const u=await photoThumbUrl(id); const im=box.querySelector(`img[data-ph="${id}"]`); if(im&&u) im.src=u; }); }); }
+
+/* ---------- 操作（ボタン・スキャン共通） ---------- */
+function quickRecord(id,type,extra){ const now=new Date();
+  recordUsageGroup(id,Object.assign({date:today(),time:nowTime(),type,count:1,dept:'',or:'',proc:''},extra||{}));
+  applyUsageStatus(id,type,Date.now()); }
+const ACT_LABEL={start:'使用開始',ster:'滅菌',rester:'再滅菌',done:'滅菌完了→使用可',end:'使用終了',lend:'貸出',back:'返却'};
+// 機器への操作。returns 実行したら true
+function doAction(id,a,opts){
+  const x=inst(id); if(!x) return false; opts=opts||{};
+  if(a==='start' && !opts.batch){ openUsageSheet(id,null,'手術使用'); return false; }
+  if(a==='repair'){ openRepairSheet(null,id); return false; }
+  if(a==='rental'){ if(!confirm('この機器を返却完了にします。よろしいですか？')) return false;
+    x.status='返却済'; x.returnDate=today(); db.repairs.forEach(r=>{ if(r.altUsed){ const al=altInstOf(r); if(al&&al.id===id) r.altReturned=true; } });
+    save(); toast('返却完了にしました'); renderAll(); return true; }
+  if(x.status==='廃棄' && !opts.batch && !confirm('廃棄済みの機器です。ステータスを変更しますか？')) return false;
+  if(a==='start') quickRecord(id,'手術使用',{dept:opts.dept||'',or:opts.or||''});
+  else if(a==='ster') quickRecord(id,'滅菌');
+  else if(a==='rester') quickRecord(id,'再滅菌');
+  else if(a==='done') applyUsageStatus(id,'滅菌完了');
+  else if(a==='end'||a==='back') applyGroupStatus(id,'使用可');
+  else if(a==='lend') applyGroupStatus(id,'貸出中');
+  save();
+  const ln=linksOf(id).length;
+  if(!opts.batch){ toast(`${ACT_LABEL[a]}：${x.name}${ln?`（リンク${ln}件も連動）`:''}`); renderAll(); }
+  return true;
+}
+
+/* ---------- ボトムシート共通 ---------- */
+let _sheetOnClose=null;
+function openSheet(title,html,right,onRight,onClose){
+  document.getElementById('sh-title').textContent=title;
+  const rb=document.getElementById('sh-right'); rb.textContent=right||''; rb.onclick=onRight||null; rb.style.visibility=right?'visible':'hidden';
+  document.getElementById('sh-body').innerHTML=html; document.getElementById('sh-body').scrollTop=0;
+  _sheetOnClose=onClose||null;
+  document.getElementById('sheet-bg').classList.add('on'); document.getElementById('sheet').classList.add('on');
+}
+function closeSheet(){ document.getElementById('sheet-bg').classList.remove('on'); document.getElementById('sheet').classList.remove('on');
+  const f=_sheetOnClose; _sheetOnClose=null; if(f) f(); document.activeElement&&document.activeElement.blur&&document.activeElement.blur(); }
+const chipSel=(name,list,cur)=>`<div class="chipwrap" data-name="${name}">${list.map(v=>`<button type="button" class="chip ${v===cur?'on':''}" onclick="pickChip(this)">${esc(v)}</button>`).join('')}</div>`;
+function pickChip(b){ const w=b.parentElement; const was=b.classList.contains('on'); w.querySelectorAll('.chip').forEach(c=>c.classList.remove('on')); if(!was) b.classList.add('on'); }
+const chipVal=name=>{ const c=document.querySelector(`.chipwrap[data-name="${name}"] .chip.on`); return c?c.textContent:''; };
+const opt=(list,cur,blank)=>(blank!==undefined?`<option value="">${blank}</option>`:'')+[...new Set([...(cur&&!list.includes(cur)?[cur]:[]),...list])].map(v=>`<option ${v===cur?'selected':''}>${esc(v)}</option>`).join('');
+const vOf=id=>(document.getElementById(id)||{}).value||'';
+
+/* ---------- 使用記録シート ---------- */
+function openUsageSheet(instId,usageId,presetType){
+  const x=inst(instId); const u=usageId?db.usages.find(z=>z.id===usageId):null;
+  const type=u?u.type:(presetType||'手術使用');
+  const lastDept=localStorage.getItem('m_last_dept')||'', lastOr=localStorage.getItem('m_last_or')||'';
+  const types=['手術使用','滅菌','再滅菌','貸出','返却'];
+  const html=`<div class="hero" style="margin-top:0"><div class="muted" style="font-size:15px">${esc(x?x.name:'')} ・ SN:${esc(x?x.sn||'-':'')}</div>${!u&&linksOf(instId).length?`<div class="muted" style="font-size:13px">🔗 リンク機器 ${linksOf(instId).length}件にも記録されます</div>`:''}</div>
+    <div class="seg" id="u-type">${types.map(t=>`<button type="button" class="${t===type?'on':''}" onclick="this.parentElement.querySelectorAll('button').forEach(b=>b.classList.remove('on'));this.classList.add('on');document.getElementById('u-or-wrap').classList.toggle('hidden',this.textContent!=='手術使用')">${t}</button>`).join('')}</div>
+    <div class="form">
+      <div class="fr"><label>日付</label><input type="date" id="u-date" value="${esc(u?u.date:today())}"></div>
+      <div class="fr"><label>時刻</label><input type="time" id="u-time" value="${esc(u?u.time:nowTime())}"></div>
+    </div>
+    <div id="u-or-wrap" class="${type==='手術使用'?'':'hidden'}">
+      <div class="form"><div class="fr col"><label>診療科</label>${chipSel('dept',db.settings.depts||[],u?u.dept:lastDept)}</div></div>
+      <div class="form"><div class="fr col"><label>手術室</label>${chipSel('or',db.settings.ors||[],u?u.or:lastOr)}</div></div>
+    </div>
+    <div class="form"><div class="fr"><label>術式</label><input id="u-proc" placeholder="任意" value="${esc(u?(u.proc||u.note||''):'')}"></div></div>
+    ${u?`<div style="margin:18px 16px 0"><button class="btn gray" style="color:var(--red)" onclick="delUsage('${u.id}')">この使用記録を削除</button></div><p class="foot-note">記録の編集では機器のステータスは変わりません。</p>`:''}`;
+  openSheet(u?'使用記録の編集':'使用の記録',html,u?'保存':'記録',()=>saveUsageSheet(instId,usageId));
+}
+function saveUsageSheet(instId,usageId){
+  const type=document.querySelector('#u-type button.on').textContent;
+  const date=vOf('u-date')||today(), time=vOf('u-time'), dept=type==='手術使用'?chipVal('dept'):'', or=type==='手術使用'?chipVal('or'):'', proc=vOf('u-proc').trim();
+  learnMaster('depts',dept); learnMaster('ors',or);
+  if(usageId){ const u=db.usages.find(z=>z.id===usageId); if(u) Object.assign(u,{date,time,type,dept,or,proc}); }
+  else { recordUsageGroup(instId,{date,time,type,count:1,dept,or,proc}); applyUsageStatus(instId,type,usageStartTs(date,time));
+    if(dept) localStorage.setItem('m_last_dept',dept); if(or) localStorage.setItem('m_last_or',or); }
+  save(); closeSheet(); toast(usageId?'保存しました':`${type}を記録しました`); renderAll(); afterSheetAction();
+}
+function delUsage(uid){ if(!confirm('この使用記録を削除しますか？')) return; db.usages=db.usages.filter(u=>u.id!==uid); save(); closeSheet(); toast('削除しました'); renderAll(); }
+
+/* ---------- 修理・故障シート ---------- */
+let stage=[], _repCtx=null;
+function openRepairSheet(repId,instId){
+  const r=repId?db.repairs.find(z=>z.id===repId):null; instId=r?r.instId:instId;
+  const x=inst(instId)||{};
+  _repCtx={repId,instId};
+  stage=((r&&r.photoIds)||[]).map(id=>({id,isNew:false}));
+  const alts=db.instruments.filter(z=>z.id!==instId&&!['廃棄'].includes(z.status)).sort((a,b)=>(b.rental?1:0)-(a.rental?1:0)||a.name.localeCompare(b.name,'ja'));
+  const curAlt=r?(r.altInstId||((altInstOf(r)||{}).id)||''):'';
+  const html=`<div class="hero" style="margin-top:0"><div class="muted" style="font-size:15px">${esc(x.name||'')} ・ SN:${esc(x.sn||'-')}</div></div>
+    <div class="form">
+      <div class="fr"><label>ステータス</label><select id="r-status">${opt(['連絡済み','修理中','保留','修理交換','修理不可','完了'],r?r.status:'連絡済み')}</select></div>
+      <div class="fr"><label>発生日</label><input type="date" id="r-date" value="${esc(r&&/^\d{4}-\d{2}-\d{2}$/.test(r.date||'')?r.date:(r?'':today()))}"></div>
+      <div class="fr"><label>区分</label><select id="r-type">${opt(['故障','点検','定期点検','その他'],r?r.type:'故障')}</select></div>
+    </div>
+    ${r&&r.date&&!/^\d{4}-\d{2}-\d{2}$/.test(r.date)?`<p class="foot-note">登録済みの発生日：${esc(r.date)}（変更しない場合は空欄のまま保存）</p>`:''}
+    <div class="form"><div class="fr col"><label>症状・内容</label><textarea id="r-desc" placeholder="例：視野に黒点、画像くもり">${esc(r?r.desc:'')}</textarea></div></div>
+    <div class="form"><div class="fr col"><label>写真（最大${PHOTO_MAX}枚・自動で縮小）</label><div class="photos" id="r-photos"></div>
+      <div style="display:flex;gap:8px;margin-top:10px"><button type="button" class="btn gray" style="min-height:44px" id="ph-cam-btn" onclick="document.getElementById('ph-cam').click()">📷 撮影</button><button type="button" class="btn gray" style="min-height:44px" id="ph-lib-btn" onclick="document.getElementById('ph-lib').click()">🖼 写真を選ぶ</button></div>
+      <div class="muted" style="font-size:13px;margin-top:6px" id="r-ph-msg">${idbOK?'':'このブラウザでは写真を保存できません'}</div></div></div>
+    <div class="form"><div class="fr col"><label>作業内容</label><textarea id="r-work" placeholder="例：レンズユニット交換">${esc(r?r.work||'':'')}</textarea></div></div>
+    <div class="form">
+      <div class="fr"><label>依頼先</label><select id="r-vendor">${opt(db.settings.vendors||[],r?r.vendor:'','未選択')}</select></div>
+      <div class="fr"><label>依頼日</label><input type="date" id="r-req" value="${esc(r&&/^\d{4}-\d{2}-\d{2}$/.test(r.reqDate||'')?r.reqDate:'')}"></div>
+      <div class="fr"><label>費用（円）</label><input id="r-cost" inputmode="numeric" pattern="[0-9]*" placeholder="0" value="${esc(r?r.cost||'':'')}"></div>
+      <div class="fr"><label>返却日</label><input type="date" id="r-ret" value="${esc(r&&/^\d{4}-\d{2}-\d{2}$/.test(r.retDate||'')?r.retDate:'')}"></div>
+      <div class="fr"><label>対応者</label><input id="r-owner" value="${esc(r?r.owner||'':'')}"></div>
+    </div>
+    <div class="form">
+      <div class="fr"><label style="width:auto;flex:1">代替機を使用する</label><label class="switch"><input type="checkbox" id="r-alt" ${r&&r.altUsed?'checked':''} onchange="document.getElementById('r-alt-box').classList.toggle('hidden',!this.checked)"><span></span></label></div>
+      <div id="r-alt-box" class="${r&&r.altUsed?'':'hidden'}">
+        <div class="fr"><label>代替機</label><select id="r-altinst"><option value="">選択してください</option>${alts.map(z=>`<option value="${z.id}" ${z.id===curAlt?'selected':''}>${esc(z.name)}（SN:${esc(z.sn||'')}）</option>`).join('')}</select></div>
+        <div class="fr"><label style="width:auto;flex:1">代替機を返却済み</label><label class="switch"><input type="checkbox" id="r-altret" ${r&&r.altReturned?'checked':''}><span></span></label></div>
+      </div>
+    </div>
+    <div class="form"><div class="fr col"><label>備考</label><textarea id="r-note">${esc(r?r.note||'':'')}</textarea></div></div>
+    <p class="foot-note">ステータスを変更して保存すると機器の状態も切り替わります（修理中→修理中／完了→使用可／連絡済み・保留・修理不可→故障中／修理交換→確認のうえ廃棄）。費用などだけの編集では機器の状態は変わりません。</p>
+    ${r?`<div style="margin:18px 16px 0"><button class="btn gray" style="color:var(--red)" onclick="delRepair('${r.id}')">この修理記録を削除</button></div>`:''}`;
+  openSheet(r?'修理・故障の編集':'修理・故障の記録',html,'保存',saveRepairSheet,()=>{ stage.filter(p=>p.isNew&&p.url).forEach(p=>URL.revokeObjectURL(p.url)); stage=[]; });
+  document.getElementById('ph-cam-btn').disabled=document.getElementById('ph-lib-btn').disabled=!idbOK;
+  renderStage();
+}
+function renderStage(){ const box=document.getElementById('r-photos'); if(!box) return; const live=stage.filter(p=>!p.del);
+  box.innerHTML=live.length? live.map(p=>`<div class="ph"><img data-ph="${p.id}" alt="" onclick="viewStaged('${p.id}')"><button type="button" class="x" onclick="removeStaged('${p.id}')">✕</button></div>`).join('') : '<span class="muted" style="font-size:15px">写真はありません</span>';
+  live.forEach(async p=>{ const im=box.querySelector(`img[data-ph="${p.id}"]`); if(!im) return; im.src=p.isNew?(p.url||(p.url=URL.createObjectURL(p.thumb))):(await photoThumbUrl(p.id)||''); });
+  ['ph-cam-btn','ph-lib-btn'].forEach(i=>{ const b=document.getElementById(i); if(b) b.disabled=!idbOK||live.length>=PHOTO_MAX; }); }
+async function addPhotos(input){
+  const files=[...(input.files||[])]; input.value=''; if(!files.length) return;
+  const room=PHOTO_MAX-stage.filter(p=>!p.del).length; if(room<=0){ alert(`写真は1件あたり${PHOTO_MAX}枚までです。`); return; }
+  if(files.length>room) alert(`写真は${PHOTO_MAX}枚までのため、先頭の${room}枚だけ追加します。`);
+  const msg=document.getElementById('r-ph-msg');
+  for(const [i,f] of files.slice(0,room).entries()){
+    if(msg) msg.textContent=`縮小中…（${i+1}/${Math.min(files.length,room)}）`;
+    try{ const full=await compressImage(f,1280,0.72), th=await compressImage(f,240,0.7);
+      stage.push({id:newPhotoId(),isNew:true,full:full.blob,thumb:th.blob,w:full.w,h:full.h}); renderStage();
+    }catch(e){ alert(e.message); } }
+  if(msg) msg.textContent='「保存」を押すと写真も保存されます';
+}
+function removeStaged(id){ const p=stage.find(z=>z.id===id); if(!p) return; if(p.isNew){ if(p.url) URL.revokeObjectURL(p.url); stage=stage.filter(z=>z.id!==id); } else p.del=true; renderStage(); }
+function viewStaged(id){ const p=stage.find(z=>z.id===id); if(!p) return; if(p.isNew) showViewer(p.full,'（未保存）'); else viewPhoto(id); }
+async function viewPhoto(id){ const p=await photoGet(id); if(!p){ alert('写真が見つかりません（別の端末で添付された写真の可能性があります）'); return; } showViewer(p.blob,`${p.w}×${p.h} ・ ${(p.size/1024).toFixed(0)}KB`); }
+let _vu=null;
+function showViewer(blob,cap){ if(_vu) URL.revokeObjectURL(_vu); _vu=URL.createObjectURL(blob); document.getElementById('viewer-img').src=_vu; document.getElementById('viewer-cap').textContent=cap||''; document.getElementById('viewer').classList.add('on'); }
+function closeViewer(){ document.getElementById('viewer').classList.remove('on'); }
+function commitStage(repId){
+  const keep=stage.filter(p=>!p.del).map(p=>p.id); if(!idbOK) return keep;
+  const adds=stage.filter(p=>p.isNew&&!p.del), dels=stage.filter(p=>!p.isNew&&p.del).map(p=>p.id);
+  if(adds.length) idbTx('photos','readwrite',s=>{ adds.forEach(p=>s.put({id:p.id,repId,blob:p.full,thumb:p.thumb,w:p.w,h:p.h,size:p.full.size,created:Date.now()})); })
+    .then(()=>{ adds.forEach(p=>{ if(p.url){ _thumbCache.set(p.id,p.url); p.url=null; } }); renderAll(); })
+    .catch(e=>alert('写真の保存に失敗しました：'+(e&&e.message||e)));
+  if(dels.length) deletePhotos(dels);
+  return keep; }
+// PC版 saveRepair と同じルールで保存
+function saveRepairSheet(){
+  const {repId,instId}=_repCtx; const ex=repId?db.repairs.find(z=>z.id===repId):null;
+  const altUsed=document.getElementById('r-alt').checked;
+  const dateIn=vOf('r-date');
+  const rec={instId,date:dateIn?normDate(dateIn):(ex?ex.date:''),type:vOf('r-type'),desc:vOf('r-desc').trim(),work:vOf('r-work').trim(),
+    vendor:vOf('r-vendor'),reqDate:vOf('r-req')?normDate(vOf('r-req')):(ex&&!/^\d{4}-\d{2}-\d{2}$/.test(ex.reqDate||'')?ex.reqDate||'':''),
+    cost:vOf('r-cost').replace(/[^\d]/g,''),retDate:vOf('r-ret')?normDate(vOf('r-ret')):(ex&&!/^\d{4}-\d{2}-\d{2}$/.test(ex.retDate||'')?ex.retDate||'':''),
+    status:vOf('r-status'),owner:vOf('r-owner').trim(),
+    altUsed,altInstId:altUsed?vOf('r-altinst'):'',altReturned:altUsed?document.getElementById('r-altret').checked:false,note:vOf('r-note').trim()};
+  learnMaster('vendors',rec.vendor);
+  let statusChanged=true, altReturnedNow=rec.altReturned;
+  if(ex){ statusChanged=(ex.status!==rec.status); altReturnedNow=rec.altReturned&&!ex.altReturned; rec.photoIds=commitStage(repId); Object.assign(ex,rec); }
+  else { db.seq.rep++; const nid='REP-'+pad(db.seq.rep); rec.photoIds=commitStage(nid); db.repairs.push({id:nid,...rec}); }
+  const i=inst(instId), s=rec.status;
+  if(i && statusChanged){
+    if(s==='修理交換'){ if(confirm('修理交換です。この機器を「廃棄」にしますか？')){ i.status='廃棄'; if(!i.scrapDate) i.scrapDate=today(); i.useStartAt=null; } }
+    else if(i.status!=='運用対象外'){ i.status=(s==='完了')?'使用可':(s==='修理中'?'修理中':'故障中'); i.useStartAt=null; }
+  }
+  if(altUsed && altReturnedNow){
+    const saved=repId?db.repairs.find(z=>z.id===repId):rec; const alt=altInstOf(saved);
+    if(!alt) alert('代替機が特定できないため、代替機のステータスを変更できませんでした。代替機を選んでから保存してください。');
+    else if(alt.status==='廃棄') alert('代替機「'+alt.name+'」は廃棄済みのため、ステータスは変更していません。');
+    if(alt && alt.status!=='廃棄' && alt.status!=='返却済'){ alt.status='返却済'; alt.useStartAt=null; if(!alt.returnDate) alt.returnDate=today(); }
+  }
+  stage=[]; save(); _sheetOnClose=null; closeSheet(); toast('保存しました'); renderAll(); afterSheetAction();
+}
+function delRepair(rid){ if(!confirm('この修理記録を削除しますか？（写真も削除されます）')) return;
+  const g=db.repairs.find(r=>r.id===rid); deletePhotos(g&&g.photoIds); db.repairs=db.repairs.filter(r=>r.id!==rid); save(); stage=[]; _sheetOnClose=null; closeSheet(); toast('削除しました'); renderAll(); }
+
+/* ---------- 修理一覧 ---------- */
+let repSeg='open';
+function setRepSeg(v){ repSeg=v; document.querySelectorAll('#rep-seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===v)); renderRepairs(); }
+function renderRepairs(){
+  const q=document.getElementById('rq').value.trim().toLowerCase();
+  const rows=db.repairs.filter(r=>{ const x=inst(r.instId)||{};
+    if(repSeg==='open' && (repClosed(r.status)||x.status==='運用対象外')) return false;
+    if(q){ const s=`${x.name||''} ${x.model||''} ${x.sn||''} ${r.desc||''} ${r.work||''} ${r.vendor||''} ${r.note||''}`.toLowerCase(); if(!s.includes(q)) return false; }
+    return true; }).sort(repDateDesc);
+  const el=document.getElementById('rep-body');
+  el.innerHTML=rows.length? rows.slice(0,200).map(repCell).join('') : `<div class="empty">${repSeg==='open'?'対応中の修理はありません':'修理記録はありません'}</div>`;
+  fillThumbs(el);
+}
+// 機器を選ぶシート
+function pickMachine(title,cb){
+  window._pickCb=cb;
+  openSheet(title,`<div style="padding:0 16px"><div class="search"><span class="muted">🔍</span><input id="pk-q" type="search" placeholder="品名・品番・SN" oninput="renderPick()" autocomplete="off"></div></div><div style="height:10px"></div><div class="group" id="pk-body"></div>`);
+  renderPick();
+}
+function renderPick(){ const q=(vOf('pk-q')).trim().toLowerCase();
+  const rows=db.instruments.filter(x=>!['廃棄','返却済'].includes(x.status)&&(!q||`${x.name} ${x.model} ${x.sn}`.toLowerCase().includes(q))).sort((a,b)=>a.name.localeCompare(b.name,'ja')).slice(0,80);
+  document.getElementById('pk-body').innerHTML=rows.length? rows.map(x=>`<button class="cell tap" onclick="const c=window._pickCb;closeSheet();setTimeout(()=>c('${x.id}'),320)"><div class="main"><div class="t">${esc(x.name)}</div><div class="s">${esc(x.model||'')} ・ SN:${esc(x.sn||'-')}</div></div>${st(statusLabel(x))}</button>`).join('') : '<div class="empty">該当なし</div>'; }
+
+/* ---------- スキャナー ---------- */
+let _qr=null, scanMode='one', batchAct='start', _last={c:'',t:0}, _scanLog=[], _paused=false, _torch=false, _ac=null;
+const BATCH_ACTS=[['start','▶ 使用開始'],['ster','🧼 滅菌'],['rester','♻️ 再滅菌'],['done','✅ 滅菌完了'],['end','■ 使用終了'],['lend','📤 貸出']];
+function beep(ok){ try{ _ac=_ac||new (window.AudioContext||window.webkitAudioContext)(); const o=_ac.createOscillator(), g=_ac.createGain();
+  o.frequency.value=ok?1320:330; g.gain.value=.12; o.connect(g); g.connect(_ac.destination); o.start(); o.stop(_ac.currentTime+(ok?.09:.25)); }catch(e){} }
+function flash(ok){ const r=document.getElementById('qr-reader'); r.classList.remove('flash-ok','flash-ng'); void r.offsetWidth; r.classList.add(ok?'flash-ok':'flash-ng'); setTimeout(()=>r.classList.remove('flash-ok','flash-ng'),450); }
+function openScanner(){
+  try{ _ac=_ac||new (window.AudioContext||window.webkitAudioContext)(); _ac.resume&&_ac.resume(); }catch(e){}
+  document.getElementById('scanner').classList.add('on');
+  document.getElementById('b-dept').innerHTML=opt(db.settings.depts||[],localStorage.getItem('m_last_dept')||'','（なし）');
+  document.getElementById('b-or').innerHTML=opt(db.settings.ors||[],localStorage.getItem('m_last_or')||'','（なし）');
+  renderBatchActs(); renderScanLog(); startCam();
+}
+function closeScanner(){ stopCam(); document.getElementById('scanner').classList.remove('on'); renderAll(); }
+function setScanMode(m){ scanMode=m; document.querySelectorAll('#scan-seg button').forEach(b=>b.classList.toggle('on',b.dataset.v===m));
+  document.getElementById('batch-opts').classList.toggle('hidden',m!=='batch');
+  document.getElementById('scan-msg').textContent=m==='batch'?'読み取るたびに選んだ処理を続けて実行します。':'読み取ると、その機器の操作メニューを開きます。'; }
+function renderBatchActs(){ document.getElementById('batch-acts').innerHTML=BATCH_ACTS.map(([k,l])=>`<button class="chip ${batchAct===k?'on':''}" onclick="batchAct='${k}';renderBatchActs()">${l}</button>`).join('');
+  document.getElementById('batch-usage').classList.toggle('hidden',batchAct!=='start'); }
+function startCam(){
+  const msg=document.getElementById('scan-msg');
+  if(!window.isSecureContext){ msg.innerHTML='⚠ カメラは <b>https://</b> で公開したページでのみ使えます。下の「コード入力」をお使いください。'; return; }
+  if(typeof Html5Qrcode==='undefined'){ msg.textContent='⚠ カメラ用の部品を読み込めません（通信できない可能性）。コード入力をお使いください。'; return; }
+  if(_qr) return;
+  _qr=new Html5Qrcode('qr-reader',{verbose:false});
+  _qr.start({facingMode:'environment'},{fps:12,qrbox:(w,h)=>{ const s=Math.floor(Math.min(w,h)*0.7); return {width:s,height:s}; },aspectRatio:1},
+    txt=>onCode(txt)).then(()=>{ _paused=false; try{ const c=_qr.getRunningTrackCapabilities&&_qr.getRunningTrackCapabilities(); if(c&&c.torch) document.getElementById('torch-btn').classList.remove('hidden'); }catch(e){} })
+    .catch(e=>{ msg.textContent='⚠ カメラを起動できません：'+e+'（設定 → Safari → カメラ を「許可」にしてください）'; _qr=null; });
+}
+function stopCam(){ if(_qr){ const q=_qr; _qr=null; q.stop().then(()=>q.clear()).catch(()=>{}); } _paused=false; }
+function pauseCam(){ if(_qr&&!_paused){ try{ _qr.pause(true); _paused=true; }catch(e){} } }
+function resumeCam(){ if(_qr&&_paused){ try{ _qr.resume(); }catch(e){} _paused=false; } }
+async function toggleTorch(){ if(!_qr) return; try{ _torch=!_torch; await _qr.applyVideoConstraints({advanced:[{torch:_torch}]}); }catch(e){ toast('ライトを使えません'); } }
+function onCode(code){
+  code=(code||'').trim(); if(!code) return;
+  const now=Date.now(); if(code===_last.c && now-_last.t<2500) return; _last={c:code,t:now};
+  const x=findByCode(code);
+  if(!x){ beep(false); flash(false); logScan(false,`該当機器なし（${code}）`); toast('該当する機器がありません'); return; }
+  if(scanMode==='batch'){
+    const dept=vOf('b-dept'), or=vOf('b-or');
+    if(['廃棄','返却済'].includes(x.status)){ beep(false); flash(false); logScan(false,`${x.name}：${x.status}のため処理しません`); return; }
+    doAction(x.id,batchAct,{batch:true,dept,or});
+    if(batchAct==='start'){ learnMaster('depts',dept); learnMaster('ors',or); if(dept) localStorage.setItem('m_last_dept',dept); if(or) localStorage.setItem('m_last_or',or); save(); }
+    const ln=linksOf(x.id).map(l=>l.name);
+    beep(true); flash(true); logScan(true,`${x.name}（SN:${x.sn||'-'}）→ ${ACT_LABEL[batchAct]}${ln.length?'（連動：'+ln.join('・')+'）':''}`);
+    return;
+  }
+  beep(true); flash(true); pauseCam(); logScan(true,`${x.name}（SN:${x.sn||'-'}）`);
+  scanSheet(x.id);
+}
+function scanSheet(id){
+  const x=inst(id), s=x.status, can=(...a)=>a.includes(s);
+  const A=[['▶','使用開始','start',!can('廃棄','返却済'),'primary'],['🧼','滅菌','ster',!can('廃棄','返却済')],['♻️','再滅菌','rester',!can('廃棄','返却済')],
+    ['✅','滅菌完了','done',can('使用中','滅菌中','再滅菌中')],['■','使用終了','end',can('使用中','貸出中','滅菌中','再滅菌中')],[s==='貸出中'?'📥':'📤',s==='貸出中'?'返却':'貸出',s==='貸出中'?'back':'lend',!can('廃棄','返却済')],
+    ['🛠','故障・修理','repair',true,'danger'],['ℹ️','詳細を開く','detail',true]];
+  const ln=linksOf(id);
+  openSheet('読み取った機器',`<div class="hero" style="margin-top:0"><h2 style="font-size:22px">${esc(x.name)}</h2><div>${st(statusLabel(x))}${faultBadge(x)} <span class="muted" style="font-size:14px">SN:${esc(x.sn||'-')}</span></div>
+    ${ln.length?`<div class="muted" style="font-size:13px;margin-top:4px">🔗 ${ln.map(l=>esc(l.name)).join('・')}</div>`:''}</div>
+    <div class="actions">${A.map(a=>`<button class="act ${a[4]||''}" ${a[3]?'':'disabled'} onclick="scanAct('${id}','${a[2]}')"><span class="ic">${a[0]}</span>${a[1]}</button>`).join('')}</div>`,
+    '', null, ()=>{ if(document.getElementById('scanner').classList.contains('on')) setTimeout(resumeCam,250); });
+}
+let _afterSheet=null;
+function afterSheetAction(){ const f=_afterSheet; _afterSheet=null; if(f) f(); }
+function scanAct(id,a){
+  if(a==='detail'){ _sheetOnClose=null; closeSheet(); stopCam(); document.getElementById('scanner').classList.remove('on'); openDetail(id); return; }
+  if(a==='start'||a==='repair'){ _sheetOnClose=null; closeSheet(); _afterSheet=()=>{ if(document.getElementById('scanner').classList.contains('on')) resumeCam(); };
+    setTimeout(()=>{ if(a==='start') openUsageSheet(id,null,'手術使用'); else openRepairSheet(null,id);
+      _sheetOnClose=_sheetOnClose||(()=>{ _afterSheet=null; if(document.getElementById('scanner').classList.contains('on')) resumeCam(); }); },320); return; }
+  if(doAction(id,a)){ closeSheet(); }
+}
+function logScan(ok,msg){ _scanLog.unshift({ok,msg,t:new Date().toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}); _scanLog=_scanLog.slice(0,30); renderScanLog(); }
+function renderScanLog(){ document.getElementById('scan-cnt').textContent=_scanLog.filter(l=>l.ok).length+'件成功';
+  document.getElementById('scan-log').innerHTML=_scanLog.length? _scanLog.map(l=>`<div class="cell"><span style="color:${l.ok?'var(--green)':'var(--red)'};font-weight:700">${l.ok?'✓':'✕'}</span><div class="main"><div class="t" style="font-size:15px;white-space:normal">${esc(l.msg)}</div><div class="s mono">${l.t}</div></div></div>`).join('') : '<div class="empty">まだありません</div>'; }
+
+/* ---------- 設定・バックアップ ---------- */
+async function renderSettings(){
+  const b=lastBackup();
+  document.getElementById('bk-last').textContent=b? `${new Date(b.at).toLocaleString('ja-JP')}（${b.photos?'写真あり':'写真なし'}・${Math.floor((Date.now()-new Date(b.at).getTime())/864e5)}日前）` : 'この端末ではまだ書き出していません';
+  document.getElementById('st-pwa').textContent=isStandalone()?'✓ ホーム画面から起動しています':'Safari で開いています（ホーム画面への追加をおすすめします）';
+  const data=new Blob([JSON.stringify(db)]).size; let n=0, pb=0;
+  if(idbOK){ try{ await idbTx('photos','readonly',s=>{ const rq=s.openCursor(); rq.onsuccess=()=>{ const c=rq.result; if(c){ n++; pb+=c.value.size||0; c.continue(); } }; }); }catch(e){} }
+  let q='';
+  try{ if(navigator.storage&&navigator.storage.estimate){ const e=await navigator.storage.estimate(); if(e.quota) q=`使用 ${fmtBytes(e.usage||0)} ／ 上限の目安 ${fmtBytes(e.quota)}`; } }catch(e){}
+  document.getElementById('st-main').textContent=`データ ${fmtBytes(data)} ・ 写真 ${n}枚（${fmtBytes(pb)}）`;
+  document.getElementById('st-sub').textContent=`機器 ${db.instruments.length} ・ 使用記録 ${db.usages.length} ・ 修理 ${db.repairs.length}件`+(q?' ／ '+q:'')+(idbOK?'':' ／ 従来方式で保存中');
+}
+function markBackup(withPhotos){ try{ localStorage.setItem(BK_KEY,JSON.stringify({at:new Date().toISOString(),photos:!!withPhotos})); }catch(e){} }
+// iPhone では共有シート（ファイルに保存・AirDrop・メール等）で渡す。使えない場合はダウンロード
+async function shareOrDownload(blob,name){
+  const file=new File([blob],name,{type:'application/json'});
+  if(navigator.canShare && navigator.canShare({files:[file]})){
+    try{ await navigator.share({files:[file],title:name}); return true; }catch(e){ if(e&&e.name==='AbortError') return false; }
+  }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000); return true;
+}
+async function exportBackup(withPhotos){
+  const day=today();
+  try{
+    let blob, name;
+    if(!withPhotos){ blob=new Blob([JSON.stringify(db)],{type:'application/json'}); name='内視鏡管理バックアップ_スマホ_'+day+'.json'; }
+    else{
+      if(!idbOK){ alert('このブラウザでは写真を保存していません。写真なしで書き出してください。'); return; }
+      toast('写真を書き出し中…');
+      const photos=await idbTx('photos','readonly',s=>s.getAll());
+      const parts=['{"format":"endoscope-backup-v2","exported":'+JSON.stringify(new Date().toISOString())+',"db":',JSON.stringify(db),',"photos":['];
+      for(const [i,p] of (photos||[]).entries()) parts.push((i?',':'')+JSON.stringify({id:p.id,repId:p.repId,w:p.w,h:p.h,size:p.size,created:p.created,full:await blobToDataURL(p.blob),thumb:p.thumb?await blobToDataURL(p.thumb):null}));
+      parts.push(']}'); blob=new Blob(parts,{type:'application/json'}); name='内視鏡管理バックアップ_スマホ_写真あり_'+day+'.json';
+    }
+    if(!withPhotos){ if(await shareOrDownload(blob,name)){ markBackup(false); toast(`書き出しました（${fmtBytes(blob.size)}）`); renderSettings(); } return; }
+    window._bk={blob,name};
+    openSheet('書き出しの準備ができました',`<div class="hero" style="margin-top:0"><div style="font-size:15px">${esc(name)}</div><div class="muted" style="font-size:14px">${fmtBytes(blob.size)}</div></div>
+      <div style="margin:16px"><button class="btn" onclick="shareOrDownload(window._bk.blob,window._bk.name).then(ok=>{ if(ok){ markBackup(true); closeSheet(); toast('書き出しました'); renderSettings(); } })">共有・保存する</button></div>
+      <p class="foot-note">共有メニューから「ファイルに保存」「AirDrop」「メール」などを選んでください。</p>`);
+  }catch(e){ alert('書き出しに失敗しました：'+(e&&e.message||e)); }
+}
+function importBackupFile(input){
+  const f=input.files&&input.files[0]; if(!f) return;
+  if(!confirm('この端末のデータを、選んだファイルの内容で置き換えます。よろしいですか？\n（今の端末のデータは失われます）')){ input.value=''; return; }
+  const r=new FileReader();
+  r.onload=async()=>{
+    try{ const d=JSON.parse(r.result); let data, photos=null;
+      if(d&&d.format==='endoscope-backup-v2'){ data=d.db; photos=d.photos||[]; } else data=d;
+      if(!data||!Array.isArray(data.instruments)) throw new Error('バックアップの形式が正しくありません');
+      db=data; if(!db.settings) db.settings={}; MASTERS.forEach(m=>{ if(!Array.isArray(db.settings[m.key])) db.settings[m.key]=[...MASTER_DEFAULTS[m.key]]; });
+      normalizeDb(); let note='';
+      if(photos){ if(idbOK){ _thumbCache.forEach(u=>URL.revokeObjectURL(u)); _thumbCache.clear();
+          await idbTx('photos','readwrite',s=>{ s.clear(); photos.forEach(p=>{ if(p&&p.full) s.put({id:p.id,repId:p.repId,w:p.w,h:p.h,size:p.size,created:p.created,blob:dataURLToBlob(p.full),thumb:p.thumb?dataURLToBlob(p.thumb):null}); }); });
+          note=`（写真${photos.length}枚も復元）`; } else note='（写真は復元できません）'; }
+      save(); renderAll(); alert('復元しました。'+note);
+    }catch(e){ alert('読み込みに失敗しました：'+(e&&e.message||e)); }
+    input.value=''; };
+  r.readAsText(f);
+}
+
+/* ---------- 定期更新 ---------- */
+setInterval(()=>{ if(document.visibilityState==='visible' && !document.getElementById('sheet').classList.contains('on')) renderAll(); },60000);
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='visible') renderAll(); else if(_qr) { /* 画面を離れたらカメラを止める */ stopCam(); document.getElementById('scanner').classList.remove('on'); } });
+boot();
+</script>
+</body>
+</html>
