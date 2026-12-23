@@ -242,7 +242,8 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--text)}
     <button class="cell tap" onclick="exportBackup(true)"><span>🖼</span><div class="main"><div class="t">書き出し（写真あり）</div><div class="s">修理記録の写真も含めます</div></div><span class="chev">›</span></button>
     <button class="cell tap" onclick="document.getElementById('importfile').click()"><span>📥</span><div class="main"><div class="t" style="color:var(--red)">ファイルから復元</div><div class="s">PC版のバックアップも読み込めます（今のデータは置き換わります）</div></div><span class="chev">›</span></button>
   </div>
-  <input type="file" id="importfile" accept=".json,application/json" class="hidden" onchange="importBackupFile(this)">
+  <!-- iPhone では accept で .json を指定すると逆に選べなくなるため、種類は指定せず読み込み時に中身を確認する -->
+  <input type="file" id="importfile" class="hidden" onchange="importBackupFile(this)">
   <p class="foot-note">共有メニューから「ファイルに保存」「AirDrop」「メール」などを選べます。PCとはこのファイルでデータを受け渡します（自動同期はしません）。</p>
   <div class="sec-h"><b>保存容量</b></div>
   <div class="group">
@@ -912,12 +913,24 @@ async function renderSettings(){
 }
 function markBackup(withPhotos){ try{ localStorage.setItem(BK_KEY,JSON.stringify({at:new Date().toISOString(),photos:!!withPhotos})); }catch(e){} }
 // iPhone では共有シート（ファイルに保存・AirDrop・メール等）で渡す。使えない場合はダウンロード
+// iPhone では共有シート（ファイルに保存・AirDrop・メール等）で渡す。
+// 戻り値：'ok'（共有した）／'cancel'（ユーザーが閉じた）／'fail'（共有できなかった）
 async function shareOrDownload(blob,name){
-  const file=new File([blob],name,{type:'application/json'});
-  if(navigator.canShare && navigator.canShare({files:[file]})){
-    try{ await navigator.share({files:[file],title:name}); return true; }catch(e){ if(e&&e.name==='AbortError') return false; }
+  let err=null;
+  if(navigator.share && navigator.canShare){
+    // 端末によって受け付ける種類が違うため、JSON → テキスト の順で試す（拡張子は .json のまま）
+    for(const type of ['application/json','text/plain']){
+      const file=new File([blob],name,{type});
+      let can=false; try{ can=navigator.canShare({files:[file]}); }catch(e){}
+      if(!can) continue;
+      try{ await navigator.share({files:[file]}); return 'ok'; }   // タイトルを付けると「ファイルに保存」がテキスト扱いになるため付けない
+      catch(e){ if(e&&e.name==='AbortError') return 'cancel'; err=e; break; }
+    }
   }
-  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000); return true;
+  // ホーム画面のアプリ（iPhone）ではダウンロードが動かないため、理由を表示して終了
+  const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints>1);
+  if(iOS){ alert('保存用の共有メニューを開けませんでした。'+(err?`\n（${err.name}：${err.message}）`:'\n（この端末・ブラウザでは共有機能を使えません）')+'\n\nもう一度「共有・保存する」をタップしてください。続く場合は、iOS を最新にしてからお試しください。'); return 'fail'; }
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); a.remove(); setTimeout(()=>URL.revokeObjectURL(a.href),60000); return 'ok';
 }
 async function exportBackup(withPhotos){
   const day=today();
@@ -932,11 +945,11 @@ async function exportBackup(withPhotos){
       for(const [i,p] of (photos||[]).entries()) parts.push((i?',':'')+JSON.stringify({id:p.id,repId:p.repId,w:p.w,h:p.h,size:p.size,created:p.created,full:await blobToDataURL(p.blob),thumb:p.thumb?await blobToDataURL(p.thumb):null}));
       parts.push(']}'); blob=new Blob(parts,{type:'application/json'}); name='内視鏡管理バックアップ_スマホ_写真あり_'+day+'.json';
     }
-    if(!withPhotos){ if(await shareOrDownload(blob,name)){ markBackup(false); toast(`書き出しました（${fmtBytes(blob.size)}）`); renderSettings(); } return; }
-    window._bk={blob,name};
+    // 共有はタップ直後でないと iPhone に拒否されるため、準備ができたらボタンをもう一度押してもらう
+    window._bk={blob,name,withPhotos};
     openSheet('書き出しの準備ができました',`<div class="hero" style="margin-top:0"><div style="font-size:15px">${esc(name)}</div><div class="muted" style="font-size:14px">${fmtBytes(blob.size)}</div></div>
-      <div style="margin:16px"><button class="btn" onclick="shareOrDownload(window._bk.blob,window._bk.name).then(ok=>{ if(ok){ markBackup(true); closeSheet(); toast('書き出しました'); renderSettings(); } })">共有・保存する</button></div>
-      <p class="foot-note">共有メニューから「ファイルに保存」「AirDrop」「メール」などを選んでください。</p>`);
+      <div style="margin:16px"><button class="btn" onclick="shareOrDownload(window._bk.blob,window._bk.name).then(r=>{ if(r==='ok'){ markBackup(window._bk.withPhotos); closeSheet(); toast('書き出しました'); renderSettings(); } })">共有・保存する</button></div>
+      <p class="foot-note">共有メニューを下にスクロールして「"ファイル"に保存」を選び、保存先（「このiPhone内」や iCloud Drive など）を選んで「保存」を押してください。メールや AirDrop で送ることもできます。</p>`);
   }catch(e){ alert('書き出しに失敗しました：'+(e&&e.message||e)); }
 }
 function importBackupFile(input){
@@ -944,7 +957,7 @@ function importBackupFile(input){
   if(!confirm('この端末のデータを、選んだファイルの内容で置き換えます。よろしいですか？\n（今の端末のデータは失われます）')){ input.value=''; return; }
   const r=new FileReader();
   r.onload=async()=>{
-    try{ const d=JSON.parse(r.result); let data, photos=null;
+    try{ let d; try{ d=JSON.parse(r.result); }catch(pe){ throw new Error('選んだファイルはバックアップファイル（.json）ではありません。「内視鏡管理バックアップ_…json」を選んでください'); } let data, photos=null;
       if(d&&d.format==='endoscope-backup-v2'){ data=d.db; photos=d.photos||[]; } else data=d;
       if(!data||!Array.isArray(data.instruments)) throw new Error('バックアップの形式が正しくありません');
       db=data; if(!db.settings) db.settings={}; MASTERS.forEach(m=>{ if(!Array.isArray(db.settings[m.key])) db.settings[m.key]=[...MASTER_DEFAULTS[m.key]]; });
