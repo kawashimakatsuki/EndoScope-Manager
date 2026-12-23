@@ -242,7 +242,7 @@ input,select,textarea{font:inherit;font-size:17px;color:var(--text)}
     <button class="cell tap" onclick="exportBackup(true)"><span>🖼</span><div class="main"><div class="t">書き出し（写真あり）</div><div class="s">修理記録の写真も含めます</div></div><span class="chev">›</span></button>
     <button class="cell tap" onclick="document.getElementById('importfile').click()"><span>📥</span><div class="main"><div class="t" style="color:var(--red)">ファイルから復元</div><div class="s">PC版のバックアップも読み込めます（今のデータは置き換わります）</div></div><span class="chev">›</span></button>
   </div>
-  <!-- iPhone では accept で .json を指定すると逆に選べなくなるため、種類は指定せず読み込み時に中身を確認する -->
+  <!-- iPhone では accept で種類を指定すると逆に選べなくなることがあるため、指定せず読み込み時に中身を確認する（.txt／以前の .json どちらも可） -->
   <input type="file" id="importfile" class="hidden" onchange="importBackupFile(this)">
   <p class="foot-note">共有メニューから「ファイルに保存」「AirDrop」「メール」などを選べます。PCとはこのファイルでデータを受け渡します（自動同期はしません）。</p>
   <div class="sec-h"><b>保存容量</b></div>
@@ -918,8 +918,8 @@ function markBackup(withPhotos){ try{ localStorage.setItem(BK_KEY,JSON.stringify
 async function shareOrDownload(blob,name){
   let err=null;
   if(navigator.share && navigator.canShare){
-    // 端末によって受け付ける種類が違うため、JSON → テキスト の順で試す（拡張子は .json のまま）
-    for(const type of ['application/json','text/plain']){
+    // バックアップは .txt（中身はJSON）。テキストとして共有し、受け付けない端末では汎用のファイル形式で試す
+    for(const type of ['text/plain','application/octet-stream']){
       const file=new File([blob],name,{type});
       let can=false; try{ can=navigator.canShare({files:[file]}); }catch(e){}
       if(!can) continue;
@@ -936,14 +936,14 @@ async function exportBackup(withPhotos){
   const day=today();
   try{
     let blob, name;
-    if(!withPhotos){ blob=new Blob([JSON.stringify(db)],{type:'application/json'}); name='内視鏡管理バックアップ_スマホ_'+day+'.json'; }
+    if(!withPhotos){ blob=new Blob([JSON.stringify(db)],{type:'text/plain'}); name='内視鏡管理バックアップ_スマホ_'+day+'.txt'; }
     else{
       if(!idbOK){ alert('このブラウザでは写真を保存していません。写真なしで書き出してください。'); return; }
       toast('写真を書き出し中…');
       const photos=await idbTx('photos','readonly',s=>s.getAll());
       const parts=['{"format":"endoscope-backup-v2","exported":'+JSON.stringify(new Date().toISOString())+',"db":',JSON.stringify(db),',"photos":['];
       for(const [i,p] of (photos||[]).entries()) parts.push((i?',':'')+JSON.stringify({id:p.id,repId:p.repId,w:p.w,h:p.h,size:p.size,created:p.created,full:await blobToDataURL(p.blob),thumb:p.thumb?await blobToDataURL(p.thumb):null}));
-      parts.push(']}'); blob=new Blob(parts,{type:'application/json'}); name='内視鏡管理バックアップ_スマホ_写真あり_'+day+'.json';
+      parts.push(']}'); blob=new Blob(parts,{type:'text/plain'}); name='内視鏡管理バックアップ_スマホ_写真あり_'+day+'.txt';
     }
     // 共有はタップ直後でないと iPhone に拒否されるため、準備ができたらボタンをもう一度押してもらう
     window._bk={blob,name,withPhotos};
@@ -957,7 +957,7 @@ function importBackupFile(input){
   if(!confirm('この端末のデータを、選んだファイルの内容で置き換えます。よろしいですか？\n（今の端末のデータは失われます）')){ input.value=''; return; }
   const r=new FileReader();
   r.onload=async()=>{
-    try{ let d; try{ d=JSON.parse(r.result); }catch(pe){ throw new Error('選んだファイルはバックアップファイル（.json）ではありません。「内視鏡管理バックアップ_…json」を選んでください'); } let data, photos=null;
+    try{ let d; try{ d=JSON.parse(r.result); }catch(pe){ throw new Error('選んだファイルはバックアップファイルではありません。「内視鏡管理バックアップ_…」で始まるファイル（.txt または .json）を選んでください'); } let data, photos=null;
       if(d&&d.format==='endoscope-backup-v2'){ data=d.db; photos=d.photos||[]; } else data=d;
       if(!data||!Array.isArray(data.instruments)) throw new Error('バックアップの形式が正しくありません');
       db=data; if(!db.settings) db.settings={}; MASTERS.forEach(m=>{ if(!Array.isArray(db.settings[m.key])) db.settings[m.key]=[...MASTER_DEFAULTS[m.key]]; });

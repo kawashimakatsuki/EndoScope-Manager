@@ -308,7 +308,7 @@
         <button class="primary" onclick="exportBackup(true)">バックアップ（写真あり）</button>
         <button onclick="document.getElementById('importfile').click()">バックアップから復元</button>
         <span class="muted" id="backup-msg"></span>
-        <input type="file" id="importfile" accept="application/json,.json" style="display:none" onchange="importBackupFile(this)">
+        <input type="file" id="importfile" accept=".txt,.json,text/plain,application/json" style="display:none" onchange="importBackupFile(this)">
       </div>
       <p class="muted" style="margin-top:8px">※復元すると現在のデータは置き換わります。別端末で使う場合は、書き出したファイルをコピーして持って行き、そちらで「復元」してください。</p>
     </div>
@@ -707,7 +707,8 @@ function dl(blob,name){ const a=document.createElement('a'); a.href=URL.createOb
 async function exportBackup(withPhotos){
   const day=new Date().toISOString().slice(0,10), msg=document.getElementById('backup-msg');
   if(!withPhotos){
-    dl(new Blob([JSON.stringify(db)],{type:'application/json'}),'内視鏡管理バックアップ_'+day+'.json');
+    // メール添付やiPhoneで扱いやすいよう .txt で書き出す（中身はJSON。以前の .json も復元可）
+    dl(new Blob([JSON.stringify(db)],{type:'text/plain'}),'内視鏡管理バックアップ_'+day+'.txt');
     markBackup(false); return; }
   if(!idbOK){ alert('このブラウザでは写真を保存していないため、写真なしのバックアップをお使いください。'); return; }
   try{
@@ -720,8 +721,8 @@ async function exportBackup(withPhotos){
       parts.push((i?',':'')+JSON.stringify({id:p.id,repId:p.repId,w:p.w,h:p.h,size:p.size,created:p.created,full:await blobToDataURL(p.blob),thumb:p.thumb?await blobToDataURL(p.thumb):null}));
     }
     parts.push(']}');
-    const blob=new Blob(parts,{type:'application/json'});
-    dl(blob,'内視鏡管理バックアップ_写真あり_'+day+'.json');
+    const blob=new Blob(parts,{type:'text/plain'});
+    dl(blob,'内視鏡管理バックアップ_写真あり_'+day+'.txt');
     msg.textContent=`書き出しました（写真${(photos||[]).length}枚・${fmtBytes(blob.size)}）`;
     markBackup(true);
   }catch(e){ msg.textContent=''; alert('書き出しに失敗しました：'+(e&&e.message||e)); }
